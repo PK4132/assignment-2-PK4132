@@ -23,18 +23,13 @@ public class Pigeon extends Enemy implements Expirable {
     private int spawnX = 0;
     private int spawnY = 0;
 
-    public Pigeon(int x, int y) {
-        super(x, y);
-        this.spawnX = x;
-        this.spawnY = y;
-    }
-
     public Pigeon(int x, int y, HasPosition trackedTarget) {
         super(x, y);
         this.spawnX = x;
         this.spawnY = y;
         this.trackedTarget = trackedTarget;
         this.setSpeed(1);
+        this.setSprite(art.getSprite("default"));
     }
 
     @Override
