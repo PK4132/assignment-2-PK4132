@@ -54,16 +54,18 @@ public class GuardBee extends Npc implements Expirable {
     public void updateArtBasedOnDirection() {
         boolean goingUp = (this.getDirection() >= 230 && this.getDirection() < 310);
         boolean goingDown = (this.getDirection() >= 40 && this.getDirection() < 140);
-        boolean goingRight = (this.getDirection() >= 310 && this.getDirection() < 40);
+        boolean goingRight = (this.getDirection() >= 310 || this.getDirection() < 40);
+        boolean goingLeft = (this.getDirection() >= 140 && this.getDirection() < 230);
         if (goingDown) {
             this.setSprite(art.getSprite("down"));
         } else if (goingUp) {
             this.setSprite(art.getSprite("up"));
         } else if (goingRight) {
             this.setSprite(art.getSprite("right"));
-        } else {
+        } else if (goingLeft){
             this.setSprite(art.getSprite("left"));
         }
+        //switch case for refactoring
     }
 
     @Override
@@ -80,8 +82,8 @@ public class GuardBee extends Npc implements Expirable {
         for (Enemy enemy : game.getEnemies().Birds) {
             if (this.distanceFrom(enemy)
                     < 300) { // if a magpie is close enough to a bee it will lock onto it // TODO
-                double deltaX = this.trackedTarget.getX() - this.getX();
-                double deltaY = this.trackedTarget.getY() - this.getY();
+                double deltaX = enemy.getX() - this.getX();
+                double deltaY = enemy.getY() - this.getY();
                 this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
                 break;
             }

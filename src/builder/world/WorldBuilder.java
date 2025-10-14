@@ -58,7 +58,7 @@ public class WorldBuilder {
     public static List<Tile> fromString(Dimensions dimensions, String text)
             throws WorldLoadException {
         int numberOfTiles = dimensions.windowSize() / dimensions.tileSize();
-        String[] lines = text.split("\n");
+        String[] lines = text.split(System.lineSeparator());
         final boolean lineDesync = lines.length != numberOfTiles;
         if (lineDesync) {
             throw new WorldLoadException(
