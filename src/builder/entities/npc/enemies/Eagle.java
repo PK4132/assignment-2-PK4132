@@ -9,16 +9,29 @@ import engine.art.sprites.SpriteGroup;
 import engine.game.HasPosition;
 import engine.timing.FixedTimer;
 
+/**
+ * An eagle flies towards the player. When the eagle reaches the player, it will
+ * steal 3 food from the player and return to spawn. Once it returns to spawn, it
+ * removes itself from the world. If the eagle is removed from the world before it
+ * reaches its spawn (e.g. is attacked by a bee) then it returns the stolen food to
+ * the player.
+ */
 public class Eagle extends Enemy implements Expirable {
 
     private static final SpriteGroup art = SpriteGallery.eagle;
     private FixedTimer lifespan = new FixedTimer(5000);
-    public HasPosition trackedTarget;
+    private HasPosition trackedTarget;
     private boolean attacking = true;
     private int spawnX = 0;
     private int spawnY = 0;
     private int food = 0;
 
+    /**
+     * This is the constructor for Eagle.
+     * @param x - is the horizontal spawn point of the eagle.
+     * @param y - is the Vertical spawn point of the eagle.
+     * @param trackedTarget - An entity of the given (x,y) position
+     */
     public Eagle(int x, int y, HasPosition trackedTarget) {
         super(x, y);
         this.spawnX = x;
