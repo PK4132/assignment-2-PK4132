@@ -52,10 +52,12 @@ public class GuardBee extends Npc implements Expirable {
     }
 
     public void updateArtBasedOnDirection() {
-        boolean goingUp = (this.getDirection() >= 230 && this.getDirection() < 310);
-        boolean goingDown = (this.getDirection() >= 40 && this.getDirection() < 140);
-        boolean goingRight = (this.getDirection() >= 310 || this.getDirection() < 40);
-        boolean goingLeft = (this.getDirection() >= 140 && this.getDirection() < 230);
+        int direction = this.getDirection();
+        boolean goingUp = (direction >= 230 && direction < 310);
+        boolean goingDown = (direction >= 40 && direction < 140);
+        boolean goingRight = (direction >= 310 || direction < 40);
+        boolean goingLeft = (direction >= 140 && direction < 230);
+
         if (goingDown) {
             this.setSprite(art.getSprite("down"));
         } else if (goingUp) {
@@ -65,7 +67,6 @@ public class GuardBee extends Npc implements Expirable {
         } else if (goingLeft){
             this.setSprite(art.getSprite("left"));
         }
-        //switch case for refactoring
     }
 
     @Override
