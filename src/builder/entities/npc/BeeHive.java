@@ -28,6 +28,8 @@ public class BeeHive extends Npc {
         this.setSpeed(0);
     }
 
+
+
     @Override
     public void tick(EngineState state, GameState game) {
         super.tick(state);
@@ -37,8 +39,9 @@ public class BeeHive extends Npc {
     @Override
     public void interact(EngineState state, GameState game) {
         super.interact(state, game);
-
+        //Could make a pixel to tile method
         timer.tick();
+
         Npc npc = this.checkAndSpawnBee(game.getEnemies().Birds);
         if (npc != null) {
             game.getNpcs().npcs.add(npc);
