@@ -45,15 +45,21 @@ public class Eagle extends Enemy implements Expirable {
 
         this.setSprite(art.getSprite("default"));
 
-        if (attacking) {
-            double deltaX = trackedTarget.getX() - this.getX();
-            double deltaY = trackedTarget.getY() - this.getY();
-            this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
-        } else {
-            double deltaX = trackedTarget.getX() - this.getX();
-            double deltaY = trackedTarget.getY() - this.getY();
-            this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
-        }
+
+        //Does literally the same where attacking or not.
+        double deltaX = trackedTarget.getX() - this.getX();
+        double deltaY = trackedTarget.getY() - this.getY();
+        this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
+//
+//        if (attacking) {
+//            double deltaX = trackedTarget.getX() - this.getX();
+//            double deltaY = trackedTarget.getY() - this.getY();
+//            this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
+//        } else {
+//            double deltaX = trackedTarget.getX() - this.getX();
+//            double deltaY = trackedTarget.getY() - this.getY();
+//            this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
+//        }
     }
 
     @Override
@@ -68,20 +74,24 @@ public class Eagle extends Enemy implements Expirable {
 
     @Override
     public void tick(EngineState engine, GameState game) {
+        int playerX = game.getPlayer().getX();
+        int playerY = game.getPlayer().getY();
         super.tick(engine);
         this.lifespan.tick();
         if (this.lifespan.isFinished()) {
             this.markForRemoval();
         }
-        if ((this.distanceFrom(game.getPlayer().getX(), game.getPlayer().getY())
+        if ((this.distanceFrom(playerX,playerY)
                         < engine.getDimensions().tileSize())
                 && this.attacking) {
+            game.getInventory().addFood(-3);
+            this.food = 3;
             this.attacking = false;
             //      if (game.getInventory().getFood() > 0) {
-            if (this.food == 0) {
-                game.getInventory().addFood(-3);
-                this.food = 3;
-            }
+//            if (this.food == 0) {
+//                game.getInventory().addFood(-3);
+//                this.food = 3;
+//            }
             this.setSpeed(4); // the eagle BOOKS it once it has the food
             //      }
         }
@@ -90,12 +100,12 @@ public class Eagle extends Enemy implements Expirable {
             this.markForRemoval();
         }
         this.move();
-
+        //Has to be a better way to do this
         if (attacking) {
             double deltaX = trackedTarget.getX() - this.getX();
             double deltaY = trackedTarget.getY() - this.getY();
             this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
-            if (trackedTarget.getY() > this.getY()) {
+            if (deltaY > 0) {
                 this.setSprite(art.getSprite("down"));
             } else {
                 this.setSprite(art.getSprite("up"));
@@ -110,7 +120,7 @@ public class Eagle extends Enemy implements Expirable {
                 this.setSprite(art.getSprite("down"));
             }
         }
-
+        //If it gets attacked by Bees before it can make it back to spawn, you get the food back.
         if (this.isMarkedForRemoval()
                 && this.distanceFrom(this.spawnX, this.spawnY)
                         > engine.getDimensions().tileSize()) {
