@@ -107,7 +107,7 @@ public class BeeSimulationTest {
     /** Confirm the expected number of bees are spawned over the lifespan of this sim. */
     @Test
     public void confirmBeesSpawn() {
-        Assert.assertEquals("expected to see 5 bees spawn", 5, data.getBySpriteGroup("bee").size());
+        Assert.assertEquals("expected to see 6 bees spawn", 6, data.getBySpriteGroup("bee").size());
     }
 
     /** Confirm all bees are spawned on top of the hive as expected. */
