@@ -49,8 +49,7 @@ public class Magpie extends Enemy implements Expirable {
     public void tick(EngineState engine, GameState game) {
         super.tick(engine, game);
         Player player = game.getPlayer();
-        final boolean hasHitPlayer =
-                this.distanceFrom(player.getX(), player.getY()) < engine.getDimensions().tileSize();
+        final boolean hasHitPlayer = isClose(player.getX(), player.getY(), engine);
         this.lifespan.tick();
         if (this.lifespan.isFinished()) {
             this.markForRemoval();
@@ -71,14 +70,9 @@ public class Magpie extends Enemy implements Expirable {
             }
 
         } else {
-            changeDirection(this.spawnX, this.spawnY);
+            returnToSpawn(engine, this.spawnX, this.spawnY);
             changeSprite(this.spawnY, art);
             //Added out the commented in stuff here
-            if (this.distanceFrom(spawnX, spawnY) < engine.getDimensions().tileSize()) {
-                this.markForRemoval();
-            }
-
-
         }
         this.move();
         this.directionalUpdateTimer.tick();

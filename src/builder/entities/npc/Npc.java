@@ -99,4 +99,15 @@ public class Npc extends Entity implements Interactable, Tickable, Directable {
             this.setSprite(art.getSprite("down"));
         }
     }
+
+    public boolean isClose(int xCoord, int yCoord, EngineState engine) {
+        return (distanceFrom(xCoord, yCoord) < engine.getDimensions().tileSize());
+    }
+
+    public void returnToSpawn(EngineState engine, int spawnX, int spawnY) {
+        changeDirection(spawnX, spawnY);
+        if (isClose(spawnX, spawnY, engine)) {
+            this.markForRemoval();
+        }
+    }
 }

@@ -13,6 +13,7 @@ import engine.game.HasPosition;
 import engine.timing.FixedTimer;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class Pigeon extends Enemy implements Expirable {
@@ -46,12 +47,11 @@ public class Pigeon extends Enemy implements Expirable {
     @Override
     public void tick(EngineState engine, GameState game) {
         super.tick(engine, game);
+        List<Tile> tiles = game.getWorld().tileSelector(
+                tile -> tile.getStackedEntities().stream().anyMatch(entity ->
+                        entity instanceof  Cabbage));
         if (!this.attacking) {
-            changeDirection(this.spawnX, this.spawnY);
-            if (this.distanceFrom(this.spawnX, this.spawnY)
-                    < engine.getDimensions().tileSize()) { // get close to spawn
-                this.markForRemoval();
-            }
+            returnToSpawn(engine, this.spawnX, this.spawnY);
             changeSprite(this.spawnY, art);
         }
         this.move();
@@ -67,65 +67,31 @@ public class Pigeon extends Enemy implements Expirable {
             } else {
                 this.setSprite(art.getSprite("up"));
             }
-        } else {
-            // do nothing
         }
         if (this.trackedTarget != null && this.attacking) {
             changeDirection(trackedTarget.getX(), trackedTarget.getY());
-        } else {
-            // do nothing
         }
         this.lifespan.tick();
         if (this.lifespan.isFinished()) {
             this.markForRemoval();
-        } else {
-            // do nothing
         }
-        if (!attacking) {
-            if (this.distanceFrom(spawnX, spawnY) < engine.getDimensions().tileSize()) {
-                this.markForRemoval();
-            }
-            changeSprite(this.spawnY, art);
-//            if (this.spawnY < this.getY()) {
-//                this.setSprite(art.getSprite("up"));
-//            } else {
-//                this.setSprite(art.getSprite("down"));
-//            }
-        }
-        game.getWorld().allTiles();
-        List<Tile> tiles = game.getWorld().tileSelector(tile -> {
-                                    for (Entity entity : tile.getStackedEntities()) {
-                                        if (entity instanceof Cabbage) {
-                                            return true;
-                                        } else {
-                                            // do nothing
-                                        }
-                                    }
-                                    return false;
-                                });
 
-        if (tiles.size() > 0) {
-            int distance = this.distanceFrom(tiles.getFirst());
-            Tile closest = tiles.getFirst();
-            for (Tile tile : tiles) {
-                if (this.distanceFrom(tile) < distance) {
-                    closest = tile;
-                } else {
-                    // do nothing
-                }
-            }
-            this.trackedTarget = closest;
+        if (!tiles.isEmpty()) {
+            Tile closestTile = tiles.stream()
+                    .min(Comparator.comparingInt(this::distanceFrom)).
+                    orElse(tiles.getFirst());
 
-            if (this.attacking
-                    && this.distanceFrom(this.trackedTarget) < engine.getDimensions().tileSize()) {
-                for (Entity entity : closest.getStackedEntities()) {
-                    if (entity instanceof Cabbage cabbage) {
-                        cabbage.markForRemoval();
-                        this.attacking = false;
-                    } else {
-                        // do nothing
-                    }
-                }
+            this.trackedTarget = closestTile;
+            boolean withinRange = this.distanceFrom(this.trackedTarget) <
+                    engine.getDimensions().tileSize();
+            if (this.attacking && withinRange) {
+                closestTile.getStackedEntities().stream()
+                        .filter(Cabbage.class::isInstance)
+                        .map(Cabbage.class::cast)
+                        .forEach(cabbage -> {
+                            cabbage.markForRemoval();
+                            this.attacking = false;
+                        });
             }
         } else { // no cabbages to get
             this.attacking = false;

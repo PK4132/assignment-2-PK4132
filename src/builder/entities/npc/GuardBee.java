@@ -86,7 +86,7 @@ public class GuardBee extends Npc implements Expirable {
 
         }
         for (Enemy enemy : game.getEnemies().getALl()) {
-            if (this.distanceFrom(enemy) < state.getDimensions().tileSize()) {
+            if (isClose(enemy.getX(), enemy.getY(), state)) {
                 enemy.markForRemoval();
                 this.markForRemoval();
             }
