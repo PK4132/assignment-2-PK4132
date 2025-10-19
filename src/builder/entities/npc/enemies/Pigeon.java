@@ -30,6 +30,11 @@ public class Pigeon extends Enemy implements Expirable {
         this.setSprite(art.getSprite("default"));
     }
 
+    private List<Tile> findCabbages(GameState game) {
+        return game.getWorld().tileSelector(tile ->
+                tile.getStackedEntities().stream().anyMatch(Cabbage.class::isInstance));
+    }
+
     @Override
     public FixedTimer getLifespan() {
         return lifespan;
@@ -43,18 +48,14 @@ public class Pigeon extends Enemy implements Expirable {
     @Override
     public void tick(EngineState engine, GameState game) {
         super.tick(engine, game);
-        List<Tile> tiles = game.getWorld().tileSelector(
-                tile -> tile.getStackedEntities().stream().anyMatch(entity ->
-                        entity instanceof  Cabbage));
+        List<Tile> tiles = findCabbages(game);
         if (!this.attacking) {
             returnToSpawn(engine, this.spawnX, this.spawnY, art);
         }
         this.move();
         if (this.trackedTarget == null
                 && this.attacking) {
-            // if the pigeon has no target, it should go to the center of
-            // the screen if its hunting
-            int middleCoordinate = (int) engine.getDimensions().windowSize() / 2;
+            int middleCoordinate = engine.getDimensions().windowSize() / 2;
             changeDirection(middleCoordinate, middleCoordinate);
             changeSprite(trackedTarget.getY(), art);
         }
