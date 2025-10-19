@@ -32,9 +32,7 @@ public class Magpie extends Enemy implements Expirable {
         this.setSprite(art.getSprite("down"));
         this.attacking = true;
 
-        double deltaX = trackedTarget.getX() - this.getX();
-        double deltaY = trackedTarget.getY() - this.getY();
-        this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
+        changeDirection(trackedTarget.getX(), trackedTarget.getY());
     }
 
     @Override
@@ -60,11 +58,7 @@ public class Magpie extends Enemy implements Expirable {
         if (this.attacking) {
             changeDirection(trackedTarget.getX(), trackedTarget.getY());
             /** target is below */
-            if (trackedTarget.getY() - this.getY() > 0) {
-                this.setSprite(art.getSprite("down"));
-            } else {
-                this.setSprite(art.getSprite("up"));
-            }
+            changeSprite(trackedTarget.getY(), art);
             //Added in the commented out stuff here
             if (hasHitPlayer && game.getInventory().getCoins() > 0) {
                 game.getInventory().addCoins(-1);
@@ -78,11 +72,7 @@ public class Magpie extends Enemy implements Expirable {
 
         } else {
             changeDirection(this.spawnX, this.spawnY);
-            if (this.spawnY - this.getY() < 0) {
-                this.setSprite(art.getSprite("up"));
-            } else {
-                this.setSprite(art.getSprite("down"));
-            }
+            changeSprite(this.spawnY, art);
             //Added out the commented in stuff here
             if (this.distanceFrom(spawnX, spawnY) < engine.getDimensions().tileSize()) {
                 this.markForRemoval();
@@ -92,26 +82,6 @@ public class Magpie extends Enemy implements Expirable {
         }
         this.move();
         this.directionalUpdateTimer.tick();
-
-
-//        final boolean hasHitPlayer =
-//                this.distanceFrom(player.getX(), player.getY()) < engine.getDimensions().tileSize();
-//        if (hasHitPlayer && game.getInventory().getCoins() > 0 && this.attacking) {
-//            game.getInventory().addCoins(-1);
-//            this.coins += 1;
-//            this.attacking = false;
-//            this.setSpeed(2); // book it
-//        }
-
-//        if (!attacking) {
-//            if (this.distanceFrom(spawnX, spawnY) < engine.getDimensions().tileSize()) {
-//                this.markForRemoval();
-//            }
-//        }
-
-//        if (this.isMarkedForRemoval() && attacking) {
-//            game.getInventory().addCoins(this.coins);
-//        }
     }
 
     @Override

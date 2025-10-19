@@ -52,6 +52,7 @@ public class Pigeon extends Enemy implements Expirable {
                     < engine.getDimensions().tileSize()) { // get close to spawn
                 this.markForRemoval();
             }
+            changeSprite(this.spawnY, art);
             if (this.spawnY < this.getY()) {
                 this.setSprite(art.getSprite("up"));
             } else {
@@ -91,11 +92,12 @@ public class Pigeon extends Enemy implements Expirable {
             if (this.distanceFrom(spawnX, spawnY) < engine.getDimensions().tileSize()) {
                 this.markForRemoval();
             }
-            if (this.spawnY < this.getY()) {
-                this.setSprite(art.getSprite("up"));
-            } else {
-                this.setSprite(art.getSprite("down"));
-            }
+            changeSprite(this.spawnY, art);
+//            if (this.spawnY < this.getY()) {
+//                this.setSprite(art.getSprite("up"));
+//            } else {
+//                this.setSprite(art.getSprite("down"));
+//            }
         }
         game.getWorld().allTiles();
         List<Tile> tiles = game.getWorld().tileSelector(tile -> {

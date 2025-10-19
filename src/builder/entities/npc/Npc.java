@@ -5,6 +5,7 @@ import builder.Tickable;
 import builder.entities.Interactable;
 
 import engine.EngineState;
+import engine.art.sprites.SpriteGroup;
 import engine.game.Entity;
 import engine.game.HasPosition;
 
@@ -89,5 +90,13 @@ public class Npc extends Entity implements Interactable, Tickable, Directable {
         double deltaX = (targetX - this.getX());
         double deltaY = (targetY - this.getY());
         this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
+    }
+
+    public void changeSprite(int targetY, SpriteGroup art) {
+        if (targetY < this.getY()) {
+            this.setSprite(art.getSprite("up"));
+        } else {
+            this.setSprite(art.getSprite("down"));
+        }
     }
 }
