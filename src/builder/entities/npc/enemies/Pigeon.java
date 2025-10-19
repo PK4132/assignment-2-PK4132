@@ -53,11 +53,6 @@ public class Pigeon extends Enemy implements Expirable {
                 this.markForRemoval();
             }
             changeSprite(this.spawnY, art);
-            if (this.spawnY < this.getY()) {
-                this.setSprite(art.getSprite("up"));
-            } else {
-                this.setSprite(art.getSprite("down"));
-            }
         }
         this.move();
         if (this.trackedTarget == null
@@ -66,9 +61,7 @@ public class Pigeon extends Enemy implements Expirable {
             // the screen if its hunting
             int middleCoordinate = (int) engine.getDimensions().windowSize() / 2;
             changeDirection(middleCoordinate, middleCoordinate);
-//            double deltaX = ((double) engine.getDimensions().windowSize() / 2 - this.getX());
-//            double deltaY = ((double) engine.getDimensions().windowSize() / 2 - this.getY());
-//            this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
+            //Need to check this.
             if (trackedTarget.getY() > this.getY()) {
                 this.setSprite(art.getSprite("down"));
             } else {
