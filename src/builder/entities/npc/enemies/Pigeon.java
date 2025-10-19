@@ -53,19 +53,16 @@ public class Pigeon extends Enemy implements Expirable {
             returnToSpawn(engine, this.spawnX, this.spawnY, art);
         }
         this.move();
-        if (this.trackedTarget == null
-                && this.attacking) {
-            int middleCoordinate = engine.getDimensions().windowSize() / 2;
-            changeDirection(middleCoordinate, middleCoordinate);
-            changeSprite(trackedTarget.getY(), art);
-        }
-        if (this.trackedTarget != null && this.attacking) {
+        if (this.attacking) {
+            if (this.trackedTarget == null) {
+                int middleCoordinate = engine.getDimensions().windowSize() / 2;
+                changeDirection(middleCoordinate, middleCoordinate);
+                changeSprite(trackedTarget.getY(), art);
+            }
             changeDirection(trackedTarget.getX(), trackedTarget.getY());
         }
         this.lifespan.tick();
-        if (this.lifespan.isFinished()) {
-            this.markForRemoval();
-        }
+        checkLifespan(this.lifespan);
 
         if (!tiles.isEmpty()) {
             Tile closestTile = tiles.stream()
