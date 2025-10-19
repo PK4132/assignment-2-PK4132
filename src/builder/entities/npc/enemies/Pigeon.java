@@ -20,8 +20,6 @@ public class Pigeon extends Enemy implements Expirable {
     private FixedTimer lifespan = new FixedTimer(3000);
     private HasPosition trackedTarget;
     public Boolean attacking = true;
-    private int spawnX = 0;
-    private int spawnY = 0;
 
     public Pigeon(int xCoordinate, int yCoordinate, HasPosition trackedTarget) {
         super(xCoordinate, yCoordinate);
@@ -49,8 +47,7 @@ public class Pigeon extends Enemy implements Expirable {
                 tile -> tile.getStackedEntities().stream().anyMatch(entity ->
                         entity instanceof  Cabbage));
         if (!this.attacking) {
-            returnToSpawn(engine, this.spawnX, this.spawnY);
-            changeSprite(this.spawnY, art);
+            returnToSpawn(engine, this.spawnX, this.spawnY, art);
         }
         this.move();
         if (this.trackedTarget == null
@@ -59,12 +56,7 @@ public class Pigeon extends Enemy implements Expirable {
             // the screen if its hunting
             int middleCoordinate = (int) engine.getDimensions().windowSize() / 2;
             changeDirection(middleCoordinate, middleCoordinate);
-            //Need to check this.
-            if (trackedTarget.getY() > this.getY()) {
-                this.setSprite(art.getSprite("down"));
-            } else {
-                this.setSprite(art.getSprite("up"));
-            }
+            changeSprite(trackedTarget.getY(), art);
         }
         if (this.trackedTarget != null && this.attacking) {
             changeDirection(trackedTarget.getX(), trackedTarget.getY());

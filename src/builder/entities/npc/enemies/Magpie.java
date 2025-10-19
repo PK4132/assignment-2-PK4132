@@ -53,9 +53,10 @@ public class Magpie extends Enemy implements Expirable {
         this.lifespan.tick();
         checkLifespan(this.lifespan);
         if (this.attacking) {
-            changeDirection(trackedTarget.getX(), trackedTarget.getY());
-            /** target is below */
-            changeSprite(trackedTarget.getY(), art);
+            attack(trackedTarget, art);
+//            changeDirection(trackedTarget.getX(), trackedTarget.getY());
+//            /** target is below */
+//            changeSprite(trackedTarget.getY(), art);
             //Added in the commented out stuff here
             if (hasHitPlayer && game.getInventory().getCoins() > 0) {
                 game.getInventory().addCoins(-1);
@@ -68,9 +69,7 @@ public class Magpie extends Enemy implements Expirable {
             }
 
         } else {
-            returnToSpawn(engine, this.spawnX, this.spawnY);
-            changeSprite(this.spawnY, art);
-            //Added out the commented in stuff here
+            returnToSpawn(engine, this.spawnX, this.spawnY, art);
         }
         this.move();
         this.directionalUpdateTimer.tick();

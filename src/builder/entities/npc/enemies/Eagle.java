@@ -22,8 +22,6 @@ public class Eagle extends Enemy implements Expirable {
     private FixedTimer lifespan = new FixedTimer(5000);
     private HasPosition trackedTarget;
     private boolean attacking = true;
-    private int spawnX = 0;
-    private int spawnY = 0;
     private int food = 0;
 
     /**
@@ -36,6 +34,7 @@ public class Eagle extends Enemy implements Expirable {
         super(x, y);
         this.spawnX = x;
         this.spawnY = y;
+        this.attacking = true;
 
         // derive direction based on where the eagle is and the initial target is
         int direction = 20;
@@ -44,8 +43,6 @@ public class Eagle extends Enemy implements Expirable {
         this.trackedTarget = trackedTarget;
 
         this.setSprite(art.getSprite("default"));
-
-        //Does literally the same where attacking or not.
         changeDirection(trackedTarget.getX(), trackedTarget.getY());
     }
 
@@ -71,24 +68,14 @@ public class Eagle extends Enemy implements Expirable {
             game.getInventory().addFood(-3);
             this.food = 3;
             this.attacking = false;
-            this.setSpeed(4); // the eagle BOOKS it once it has the food
-            //      }
+            this.setSpeed(4);
         }
         this.move();
-        //Has to be a better way to do this
         if (attacking) {
-            changeDirection(trackedTarget.getX(), trackedTarget.getY());
-            //This is weird because it is normally meant to be the opposite.
-            if (trackedTarget.getY() > this.getY()) {
-                this.setSprite(art.getSprite("down"));
-            } else {
-                this.setSprite(art.getSprite("up"));
-            }
+            attack(trackedTarget, art);
         } else {
-            returnToSpawn(engine, this.spawnX, this.spawnY);
-            changeSprite(this.spawnY, art);
+            returnToSpawn(engine, this.spawnX, this.spawnY, art);
         }
-        //If it gets attacked by Bees before it can make it back to spawn, you get the food back.
         if (this.isMarkedForRemoval() && !(isClose(this.spawnX, this.spawnY, engine))) {
             game.getInventory().addFood(this.food);
         }
