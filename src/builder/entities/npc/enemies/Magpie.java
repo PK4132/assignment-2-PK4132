@@ -67,6 +67,7 @@ public class Magpie extends Enemy implements Expirable {
             } else {
                 this.setSprite(art.getSprite("up"));
             }
+            //Added in the commented out stuff here
             if (hasHitPlayer && game.getInventory().getCoins() > 0) {
                 game.getInventory().addCoins(-1);
                 this.coins += 1;
@@ -86,6 +87,7 @@ public class Magpie extends Enemy implements Expirable {
             } else {
                 this.setSprite(art.getSprite("down"));
             }
+            //Added out the commented in stuff here
             if (this.distanceFrom(spawnX, spawnY) < engine.getDimensions().tileSize()) {
                 this.markForRemoval();
             }
