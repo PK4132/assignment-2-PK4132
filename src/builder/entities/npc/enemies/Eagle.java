@@ -65,21 +65,14 @@ public class Eagle extends Enemy implements Expirable {
         int playerY = game.getPlayer().getY();
         super.tick(engine);
         this.lifespan.tick();
-        if (this.lifespan.isFinished()) {
-            this.markForRemoval();
-        }
-        if ((this.distanceFrom(playerX,playerY)
-                        < engine.getDimensions().tileSize())
+        checkLifespan(this.lifespan);
+        if (isClose(playerX, playerY, engine)
                 && this.attacking) {
             game.getInventory().addFood(-3);
             this.food = 3;
             this.attacking = false;
             this.setSpeed(4); // the eagle BOOKS it once it has the food
             //      }
-        }
-        if ((this.distanceFrom(this.spawnX, this.spawnY) < engine.getDimensions().tileSize())
-                && !this.attacking) {
-            this.markForRemoval();
         }
         this.move();
         //Has to be a better way to do this
@@ -92,13 +85,11 @@ public class Eagle extends Enemy implements Expirable {
                 this.setSprite(art.getSprite("up"));
             }
         } else {
-            changeDirection(this.spawnX, this.spawnY);
+            returnToSpawn(engine, this.spawnX, this.spawnY);
             changeSprite(this.spawnY, art);
         }
         //If it gets attacked by Bees before it can make it back to spawn, you get the food back.
-        if (this.isMarkedForRemoval()
-                && this.distanceFrom(this.spawnX, this.spawnY)
-                        > engine.getDimensions().tileSize()) {
+        if (this.isMarkedForRemoval() && !(isClose(this.spawnX, this.spawnY, engine))) {
             game.getInventory().addFood(this.food);
         }
     }

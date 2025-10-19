@@ -51,9 +51,7 @@ public class Magpie extends Enemy implements Expirable {
         Player player = game.getPlayer();
         final boolean hasHitPlayer = isClose(player.getX(), player.getY(), engine);
         this.lifespan.tick();
-        if (this.lifespan.isFinished()) {
-            this.markForRemoval();
-        }
+        checkLifespan(this.lifespan);
         if (this.attacking) {
             changeDirection(trackedTarget.getX(), trackedTarget.getY());
             /** target is below */

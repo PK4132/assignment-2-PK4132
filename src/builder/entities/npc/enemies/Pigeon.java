@@ -8,11 +8,9 @@ import builder.ui.SpriteGallery;
 
 import engine.EngineState;
 import engine.art.sprites.SpriteGroup;
-import engine.game.Entity;
 import engine.game.HasPosition;
 import engine.timing.FixedTimer;
 
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
@@ -25,10 +23,10 @@ public class Pigeon extends Enemy implements Expirable {
     private int spawnX = 0;
     private int spawnY = 0;
 
-    public Pigeon(int x, int y, HasPosition trackedTarget) {
-        super(x, y);
-        this.spawnX = x;
-        this.spawnY = y;
+    public Pigeon(int xCoordinate, int yCoordinate, HasPosition trackedTarget) {
+        super(xCoordinate, yCoordinate);
+        this.spawnX = xCoordinate;
+        this.spawnY = yCoordinate;
         this.trackedTarget = trackedTarget;
         this.setSpeed(1);
         this.setSprite(art.getSprite("default"));

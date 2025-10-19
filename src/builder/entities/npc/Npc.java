@@ -8,6 +8,7 @@ import engine.EngineState;
 import engine.art.sprites.SpriteGroup;
 import engine.game.Entity;
 import engine.game.HasPosition;
+import engine.timing.FixedTimer;
 
 public class Npc extends Entity implements Interactable, Tickable, Directable {
 
@@ -100,6 +101,8 @@ public class Npc extends Entity implements Interactable, Tickable, Directable {
         }
     }
 
+
+    //Do these go in enemy or NPC?
     public boolean isClose(int xCoord, int yCoord, EngineState engine) {
         return (distanceFrom(xCoord, yCoord) < engine.getDimensions().tileSize());
     }
@@ -107,6 +110,12 @@ public class Npc extends Entity implements Interactable, Tickable, Directable {
     public void returnToSpawn(EngineState engine, int spawnX, int spawnY) {
         changeDirection(spawnX, spawnY);
         if (isClose(spawnX, spawnY, engine)) {
+            this.markForRemoval();
+        }
+    }
+
+    public void checkLifespan(FixedTimer lifespan) {
+        if (lifespan.isFinished()) {
             this.markForRemoval();
         }
     }
