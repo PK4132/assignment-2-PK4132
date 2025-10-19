@@ -91,6 +91,6 @@ public class GuardBee extends Npc implements Expirable {
         }
         this.updateArtBasedOnDirection();
         lifespan.tick();
-        checkLifespan(lifespan);
+        checkLifespan(this.lifespan);
     }
 }
