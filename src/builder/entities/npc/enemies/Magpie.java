@@ -54,10 +54,6 @@ public class Magpie extends Enemy implements Expirable {
         checkLifespan(this.lifespan);
         if (this.attacking) {
             attack(trackedTarget, art);
-//            changeDirection(trackedTarget.getX(), trackedTarget.getY());
-//            /** target is below */
-//            changeSprite(trackedTarget.getY(), art);
-            //Added in the commented out stuff here
             if (hasHitPlayer && game.getInventory().getCoins() > 0) {
                 game.getInventory().addCoins(-1);
                 this.coins += 1;
