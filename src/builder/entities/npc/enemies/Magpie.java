@@ -50,6 +50,9 @@ public class Magpie extends Enemy implements Expirable {
     @Override
     public void tick(EngineState engine, GameState game) {
         super.tick(engine, game);
+        Player player = game.getPlayer();
+        final boolean hasHitPlayer =
+                this.distanceFrom(player.getX(), player.getY()) < engine.getDimensions().tileSize();
         this.lifespan.tick();
         if (this.lifespan.isFinished()) {
             this.markForRemoval();
@@ -59,44 +62,58 @@ public class Magpie extends Enemy implements Expirable {
             double deltaY = trackedTarget.getY() - this.getY();
             this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
             /** target is below */
-            if (trackedTarget.getY() > this.getY()) {
+            if (deltaY > 0) {
                 this.setSprite(art.getSprite("down"));
             } else {
                 this.setSprite(art.getSprite("up"));
             }
+            if (hasHitPlayer && game.getInventory().getCoins() > 0) {
+                game.getInventory().addCoins(-1);
+                this.coins += 1;
+                this.attacking = false;
+                this.setSpeed(2); // book it
+            }
+            if (isMarkedForRemoval()) {
+                game.getInventory().addCoins(this.coins);
+            }
+
         } else {
             double deltaX = this.spawnX - this.getX();
             double deltaY = this.spawnY - this.getY();
             this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
-            if (this.spawnY < this.getY()) {
+            if (deltaY < 0) {
                 this.setSprite(art.getSprite("up"));
             } else {
                 this.setSprite(art.getSprite("down"));
             }
+            if (this.distanceFrom(spawnX, spawnY) < engine.getDimensions().tileSize()) {
+                this.markForRemoval();
+            }
+
+
         }
         this.move();
         this.directionalUpdateTimer.tick();
 
-        Player player = game.getPlayer();
 
-        final boolean hasHitPlayer =
-                this.distanceFrom(player.getX(), player.getY()) < engine.getDimensions().tileSize();
-        if (hasHitPlayer && game.getInventory().getCoins() > 0 && this.attacking) {
-            game.getInventory().addCoins(-1);
-            this.coins += 1;
-            this.attacking = false;
-            this.setSpeed(2); // book it
-        }
+//        final boolean hasHitPlayer =
+//                this.distanceFrom(player.getX(), player.getY()) < engine.getDimensions().tileSize();
+//        if (hasHitPlayer && game.getInventory().getCoins() > 0 && this.attacking) {
+//            game.getInventory().addCoins(-1);
+//            this.coins += 1;
+//            this.attacking = false;
+//            this.setSpeed(2); // book it
+//        }
 
-        if (!attacking) {
-            if (this.distanceFrom(spawnX, spawnY) < engine.getDimensions().tileSize()) {
-                this.markForRemoval();
-            }
-        }
+//        if (!attacking) {
+//            if (this.distanceFrom(spawnX, spawnY) < engine.getDimensions().tileSize()) {
+//                this.markForRemoval();
+//            }
+//        }
 
-        if (this.isMarkedForRemoval() && attacking) {
-            game.getInventory().addCoins(this.coins);
-        }
+//        if (this.isMarkedForRemoval() && attacking) {
+//            game.getInventory().addCoins(this.coins);
+//        }
     }
 
     @Override
