@@ -101,8 +101,6 @@ public class Npc extends Entity implements Interactable, Tickable, Directable {
         }
     }
 
-
-    //Do these go in enemy or NPC?
     public boolean isClose(int xCoord, int yCoord, EngineState engine) {
         return (distanceFrom(xCoord, yCoord) < engine.getDimensions().tileSize());
     }

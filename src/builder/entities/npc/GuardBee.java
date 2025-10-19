@@ -62,7 +62,7 @@ public class GuardBee extends Npc implements Expirable {
             this.setSprite(art.getSprite("up"));
         } else if (goingRight) {
             this.setSprite(art.getSprite("right"));
-        } else if (goingLeft){
+        } else if (goingLeft) {
             this.setSprite(art.getSprite("left"));
         }
     }
