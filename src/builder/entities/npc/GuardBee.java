@@ -35,9 +35,7 @@ public class GuardBee extends Npc implements Expirable {
         this.spawnX = xCoordinate;
         this.spawnY = yCoordinate;
 
-        double deltaX = trackedTarget.getX() - this.getX();
-        double deltaY = trackedTarget.getY() - this.getY();
-        this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
+        changeDirection(trackedTarget.getX(), trackedTarget.getY());
         this.setSpeed(GuardBee.SPEED);
     }
 
@@ -75,19 +73,17 @@ public class GuardBee extends Npc implements Expirable {
         this.move();
 
         if (this.trackedTarget == null) {
-            double deltaX = this.spawnX - this.getX();
-            double deltaY = this.spawnY - this.getY();
-            this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
+            changeDirection(this.spawnX, this.spawnY);
             return;
         }
         for (Enemy enemy : game.getEnemies().Birds) {
+
             if (this.distanceFrom(enemy)
                     < 300) { // if a magpie is close enough to a bee it will lock onto it // TODO
-                double deltaX = enemy.getX() - this.getX();
-                double deltaY = enemy.getY() - this.getY();
-                this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
+                changeDirection(enemy.getX(), enemy.getY());
                 break;
             }
+
         }
         for (Enemy enemy : game.getEnemies().getALl()) {
             if (this.distanceFrom(enemy) < state.getDimensions().tileSize()) {

@@ -78,4 +78,16 @@ public class Npc extends Entity implements Interactable, Tickable, Directable {
         int deltaY = yCoordinate - this.getY();
         return (int) Math.sqrt(deltaX * deltaX + deltaY * deltaY);
     }
+
+
+    /**
+     * Sets the direction depending on the position of a target.
+     * @param targetX - the X coordinate of the target
+     * @param targetY - the Y coordinate of the target
+     */
+    public void changeDirection(int targetX, int targetY) {
+        double deltaX = (targetX - this.getX());
+        double deltaY = (targetY - this.getY());
+        this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
+    }
 }

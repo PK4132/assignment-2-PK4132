@@ -58,11 +58,9 @@ public class Magpie extends Enemy implements Expirable {
             this.markForRemoval();
         }
         if (this.attacking) {
-            double deltaX = trackedTarget.getX() - this.getX();
-            double deltaY = trackedTarget.getY() - this.getY();
-            this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
+            changeDirection(trackedTarget.getX(), trackedTarget.getY());
             /** target is below */
-            if (deltaY > 0) {
+            if (trackedTarget.getY() - this.getY() > 0) {
                 this.setSprite(art.getSprite("down"));
             } else {
                 this.setSprite(art.getSprite("up"));
@@ -79,10 +77,8 @@ public class Magpie extends Enemy implements Expirable {
             }
 
         } else {
-            double deltaX = this.spawnX - this.getX();
-            double deltaY = this.spawnY - this.getY();
-            this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
-            if (deltaY < 0) {
+            changeDirection(this.spawnX, this.spawnY);
+            if (this.spawnY - this.getY() < 0) {
                 this.setSprite(art.getSprite("up"));
             } else {
                 this.setSprite(art.getSprite("down"));
