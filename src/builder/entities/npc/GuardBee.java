@@ -14,7 +14,6 @@ import engine.timing.FixedTimer;
  * basically a bullet.
  */
 public class GuardBee extends Npc implements Expirable {
-
     private final int spawnX;
     private final int spawnY;
     private static final int SPEED = 2;
@@ -23,11 +22,13 @@ public class GuardBee extends Npc implements Expirable {
     private final HasPosition trackedTarget;
 
     /**
+     * This is the constructor of the GuardBee
      * @param xCoordinate horizontal spawning position
      * @param yCoordinate vertical spawning position
      * @param trackedTarget target with a position we want this to track
      */
     public GuardBee(int xCoordinate, int yCoordinate, HasPosition trackedTarget) {
+        //why is there a checkstyle error?
         super(xCoordinate, yCoordinate);
         this.setSprite(art.getSprite("default"));
         this.trackedTarget = trackedTarget;
@@ -49,6 +50,9 @@ public class GuardBee extends Npc implements Expirable {
         this.lifespan = timer;
     }
 
+    /**
+     * This function just sets the sprite of the GuardBee depending on its direction.
+     */
     public void updateArtBasedOnDirection() {
         int direction = this.getDirection();
         boolean goingUp = (direction >= 230 && direction < 310);
