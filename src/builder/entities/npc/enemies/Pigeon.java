@@ -35,6 +35,10 @@ public class Pigeon extends Enemy implements Expirable {
                 tile.getStackedEntities().stream().anyMatch(Cabbage.class::isInstance));
     }
 
+    public HasPosition getTrackedTarget() {
+        return trackedTarget;
+    }
+
     @Override
     public FixedTimer getLifespan() {
         return lifespan;
