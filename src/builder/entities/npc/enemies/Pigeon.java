@@ -14,6 +14,12 @@ import engine.timing.FixedTimer;
 import java.util.Comparator;
 import java.util.List;
 
+/**
+ * Pigeons will fly towards the closest cabbage in the world, if no cabbage exists,
+ * they will fly back to their spawn. When the pigeon reaches a cabbage, it
+ * steals the cabbage by removing it from the world. After successfully stealing a
+ * cabbage, the pigeon returns to its spawn and removes itself from the world.
+ */
 public class Pigeon extends Enemy implements Expirable {
 
     private static final SpriteGroup art = SpriteGallery.pigeon;
@@ -21,6 +27,12 @@ public class Pigeon extends Enemy implements Expirable {
     private HasPosition trackedTarget;
     public Boolean attacking = true;
 
+    /**
+     * This is the constructor for the Pigeon Class
+     * @param xCoordinate - this is the x Coordinate where the pigeon spawns
+     * @param yCoordinate - this is the y Coordinate where the pigeon spawns
+     * @param trackedTarget - this is the target of the pigeon.
+     */
     public Pigeon(int xCoordinate, int yCoordinate, HasPosition trackedTarget) {
         super(xCoordinate, yCoordinate);
         this.spawnX = xCoordinate;
@@ -30,11 +42,20 @@ public class Pigeon extends Enemy implements Expirable {
         this.setSprite(art.getSprite("default"));
     }
 
+    /**
+     * This is a private helper method to find the list of cabbages in the world.
+     * @param game - the GameState of the game.
+     * @return a list of tiles that have cabbages on them.
+     */
     private List<Tile> findCabbages(GameState game) {
         return game.getWorld().tileSelector(tile ->
                 tile.getStackedEntities().stream().anyMatch(Cabbage.class::isInstance));
     }
 
+    /**
+     * This returns the pigeon's target
+     * @return trackedTarget - the pigeon's target.
+     */
     public HasPosition getTrackedTarget() {
         return trackedTarget;
     }
@@ -68,6 +89,7 @@ public class Pigeon extends Enemy implements Expirable {
         this.lifespan.tick();
         checkLifespan(this.lifespan);
 
+        //Put these into smaller sections - private helper functions
         if (!tiles.isEmpty()) {
             Tile closestTile = tiles.stream()
                     .min(Comparator.comparingInt(this::distanceFrom)).
