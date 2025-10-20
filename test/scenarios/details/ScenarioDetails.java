@@ -1,5 +1,8 @@
 package scenarios.details;
 
+import builder.entities.resources.Cabbage;
+import engine.game.Entity;
+
 import java.io.Reader;
 import java.io.StringReader;
 import java.util.ArrayList;
@@ -40,6 +43,12 @@ public class ScenarioDetails {
 
     public void addCabbage(int x, int y) {
         cabbage.add("|x:" + x + " y:" + y);
+    }
+
+    public void addEntity(Entity entity) {
+        if (entity instanceof Cabbage) {
+            addCabbage(entity.getX(), entity.getY());
+        }
     }
 
     private void writeSection(StringJoiner joiner, String sectionName, List<String> contents) {

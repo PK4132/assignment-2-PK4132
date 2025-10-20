@@ -13,13 +13,13 @@ import engine.timing.FixedTimer;
 public class Npc extends Entity implements Interactable, Tickable, Directable {
 
     private int direction = 0;
-    private double speed = 1;
+    private int speed = 1;
 
     public Npc(int x, int y) {
         super(x, y);
     }
 
-    public double getSpeed() {
+    public int getSpeed() {
         return speed;
     }
 
