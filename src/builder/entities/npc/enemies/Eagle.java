@@ -17,7 +17,7 @@ import engine.timing.FixedTimer;
  * the player.
  */
 public class Eagle extends Enemy implements Expirable {
-
+    int FOOD_DIFFERENCE = -3;
     private static final SpriteGroup art = SpriteGallery.eagle;
     private FixedTimer lifespan = new FixedTimer(5000);
     private HasPosition trackedTarget;
@@ -65,6 +65,7 @@ public class Eagle extends Enemy implements Expirable {
         checkLifespan(this.lifespan);
         if (isClose(playerX, playerY, engine)
                 && this.attacking) {
+            //ask whether this is allowed
             game.getInventory().addFood(-3);
             this.food = 3;
             this.attacking = false;
