@@ -12,12 +12,6 @@ public class MagpieSpawner implements Spawner {
     private int y = 0;
     private TickTimer timer;
 
-    public MagpieSpawner(int x, int y) {
-        this.x = x;
-        this.y = y;
-        this.timer = new RepeatingTimer(360);
-    }
-
     public MagpieSpawner(int x, int y, int duration) {
         this.x = x;
         this.y = y;

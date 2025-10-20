@@ -18,16 +18,15 @@ public class PigeonSpawner implements Spawner {
     private int y = 0;
     private final RepeatingTimer timer;
 
-    public PigeonSpawner(int x, int y) {
-        this.x = x;
-        this.y = y;
-        this.timer = new RepeatingTimer(100);
-    }
-
     public PigeonSpawner(int x, int y, int duration) {
         this.x = x;
         this.y = y;
         this.timer = new RepeatingTimer(duration);
+    }
+
+    private List<Tile> findCabbages(GameState game) {
+        return game.getWorld().tileSelector(tile ->
+                tile.getStackedEntities().stream().anyMatch(Cabbage.class::isInstance));
     }
 
     @Override
@@ -38,18 +37,7 @@ public class PigeonSpawner implements Spawner {
     @Override
     public void tick(EngineState state, GameState game) {
         this.timer.tick();
-
-        List<Tile> tiles =
-                game.getWorld()
-                        .tileSelector(
-                                tile -> {
-                                    for (Entity entity : tile.getStackedEntities()) {
-                                        if (entity instanceof Cabbage) {
-                                            return true;
-                                        }
-                                    }
-                                    return false;
-                                });
+        List<Tile> tiles = findCabbages(game);
 
         if (tiles.size() > 0) {
             int distance = this.distanceFrom(tiles.getFirst());
