@@ -116,7 +116,6 @@ public class JavaBeanFarm implements Game {
                 }
             }
         }
-
         String worldContent = readAllReader(mapReader);
         this.world = WorldBuilder.fromTiles(WorldBuilder.fromString(dimensions, worldContent));
 
@@ -124,11 +123,11 @@ public class JavaBeanFarm implements Game {
                 OverlayBuilder.getCabbageSpawnDetailsFromString(detailsContent);
         for (CabbageDetails cabbageDetails :
                 cabbageSpawnPoints) { // HACK - can I improve this?
-            final int positionX = cabbageDetails.getX();
-            final int positionY = cabbageDetails.getY();
-            final List<Tile> tiles = this.world.tilesAtPosition(positionX, positionY, dimensions);
+            final List<Tile> tiles = this.world.tilesAtPosition(
+                    cabbageDetails.getX(), cabbageDetails.getY(), dimensions);
             for (Tile tile : tiles) {
                 if (tile instanceof Dirt) {
+                    //Hard-coding
                     TinyInventory tempInventory = new TinyInventory(5, 100, 100);
                     ((Dirt) tile).till();
                     ((Dirt) tile).plant(tempInventory);

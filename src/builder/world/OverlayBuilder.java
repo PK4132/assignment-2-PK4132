@@ -13,18 +13,6 @@ import java.util.List;
 public class OverlayBuilder {
 
     /**
-     * @param filepath - location of the text file we wish to load
-     * @return String representation of the contents of file found at the filepath.
-     * @throws IOException
-     */
-    private static String load(String filepath) throws IOException {
-        if (!filepath.endsWith(".details")) {
-            throw new IllegalArgumentException("incorrect file name must have .details at end!");
-        }
-        return Files.readString(Path.of(filepath));
-    }
-
-    /**
      * Search the given string for a line equivalent to the given label surrounded by a pair of ':'
      * then collect all lines of text between that label and the next line that reads as 'end;'
      *
