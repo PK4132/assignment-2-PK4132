@@ -101,9 +101,9 @@ public class OverlayBuilder {
         };
     }
 
-    public static List<SpawnerDetails> getEagleSpawnDetailsFromString(String detailsContent)
+    public static List<SpawnerDetails> getEnemySpawnDetailsFromString(String spawner, String detailsContent)
             throws IOException {
-        List<String> section = OverlayBuilder.getSection("eaglespawner", detailsContent);
+        List<String> section = OverlayBuilder.getSection(spawner, detailsContent);
         final List<SpawnerDetails> list = new ArrayList<>();
         for (String entry : section) {
             list.add(extractSpawnDetailsFromLine(entry));
@@ -111,25 +111,6 @@ public class OverlayBuilder {
         return list;
     }
 
-    public static List<SpawnerDetails> getPigeonSpawnDetailsFromString(String detailsContent)
-            throws IOException {
-        List<String> section = OverlayBuilder.getSection("pigeonspawner", detailsContent);
-        final List<SpawnerDetails> list = new ArrayList<>();
-        for (String entry : section) {
-            list.add(extractSpawnDetailsFromLine(entry));
-        }
-        return list;
-    }
-
-    public static List<SpawnerDetails> getMagpieSpawnDetailsFromString(String detailsContent)
-            throws IOException {
-        List<String> section = OverlayBuilder.getSection("magpiespawner", detailsContent);
-        final List<SpawnerDetails> list = new ArrayList<>();
-        for (String entry : section) {
-            list.add(extractSpawnDetailsFromLine(entry));
-        }
-        return list;
-    }
 
     public static PlayerDetails extractPlayerDetailsFromLine(String line) {
         String[] chunks = line.split(" ");

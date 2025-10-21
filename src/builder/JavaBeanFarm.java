@@ -35,6 +35,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.io.Reader;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.StringJoiner;
 
@@ -91,32 +92,29 @@ public class JavaBeanFarm implements Game {
         this.playerManager = new PlayerManager(playerDetails.getX(), playerDetails.getY());
         this.npcs = new NpcManager();
         this.enemies = new EnemyManager(dimensions);
-        final List<SpawnerDetails> magpieSpawnPoints =
-                OverlayBuilder.getMagpieSpawnDetailsFromString(detailsContent);
-        for (SpawnerDetails spawnerDetails : magpieSpawnPoints) {
-            this.enemies.add(
-                    new MagpieSpawner(
-                            spawnerDetails.getX(),
-                            spawnerDetails.getY(),
-                            spawnerDetails.getDuration()));
-        }
-        final List<SpawnerDetails> eagleSpawnPoints =
-                OverlayBuilder.getEagleSpawnDetailsFromString(detailsContent);
-        for (SpawnerDetails spawnerDetails : eagleSpawnPoints) {
-            this.enemies.add(
-                    new EagleSpawner(
-                            spawnerDetails.getX(),
-                            spawnerDetails.getY(),
-                            spawnerDetails.getDuration()));
-        }
-        final List<SpawnerDetails> pigeonSpawnPoints =
-                OverlayBuilder.getPigeonSpawnDetailsFromString(detailsContent);
-        for (SpawnerDetails spawnerDetails : pigeonSpawnPoints) {
-            this.enemies.add(
-                    new PigeonSpawner(
-                            spawnerDetails.getX(),
-                            spawnerDetails.getY(),
-                            spawnerDetails.getDuration()));
+        List<String> spawners = Arrays.asList("magpiespawner", "eaglespawner", "pigeonspawner");
+        for (String spawner: spawners) {
+            final List<SpawnerDetails> spawnPoints =
+                    OverlayBuilder.getEnemySpawnDetailsFromString(spawner, detailsContent);
+            for (SpawnerDetails spawnerDetails: spawnPoints) {
+                switch(spawner) {
+                    case ("magpiespawner") -> this.enemies.add(new MagpieSpawner(
+                                spawnerDetails.getX(),
+                                spawnerDetails.getY(),
+                                spawnerDetails.getDuration()
+                        ));
+                    case ("eaglespawner") -> this.enemies.add(new EagleSpawner(
+                                spawnerDetails.getX(),
+                                spawnerDetails.getY(),
+                                spawnerDetails.getDuration()
+                        ));
+                    case ("pigeonspawner") -> this.enemies.add(new PigeonSpawner(
+                                spawnerDetails.getX(),
+                                spawnerDetails.getY(),
+                                spawnerDetails.getDuration()
+                        ));
+                }
+            }
         }
 
         String worldContent = readAllReader(mapReader);
