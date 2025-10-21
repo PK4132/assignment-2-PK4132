@@ -35,7 +35,9 @@ public class Npc extends Entity implements Interactable, Tickable, Directable {
         this.direction = direction;
     }
 
-    /** Adjust the X and Y of {@link Npc} */
+    /**
+     * Adjust the X and Y of {@link Npc}
+     * */
     public void move() {
         final int deltaX = (int) Math.round(Math.cos(Math.toRadians(this.direction)) * this.speed);
         final int deltaY = (int) Math.round(Math.sin(Math.toRadians(this.direction)) * this.speed);
@@ -71,13 +73,13 @@ public class Npc extends Entity implements Interactable, Tickable, Directable {
     /**
      * Return how far away this npc is from the given position
      *
-     * @param xCoordinate - x coordinate
-     * @param yCoordinate - y coordinate
+     * @param positionX - x coordinate
+     * @param positionY - y coordinate
      * @return integer representation for how far apart they are
      */
-    public int distanceFrom(int xCoordinate, int yCoordinate) {
-        int deltaX = xCoordinate - this.getX();
-        int deltaY = yCoordinate - this.getY();
+    public int distanceFrom(int positionX, int positionY) {
+        int deltaX = positionX - this.getX();
+        int deltaY = positionY - this.getY();
         return (int) Math.sqrt(deltaX * deltaX + deltaY * deltaY);
     }
 
@@ -101,8 +103,8 @@ public class Npc extends Entity implements Interactable, Tickable, Directable {
         }
     }
 
-    public boolean isClose(int xCoord, int yCoord, EngineState engine) {
-        return (distanceFrom(xCoord, yCoord) < engine.getDimensions().tileSize());
+    public boolean isClose(int positionX, int positionY, EngineState engine) {
+        return (distanceFrom(positionX, positionY) < engine.getDimensions().tileSize());
     }
 
     public void returnToSpawn(EngineState engine, int spawnX, int spawnY, SpriteGroup art) {
