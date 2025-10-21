@@ -35,8 +35,8 @@ public class Pigeon extends Enemy implements Expirable {
      */
     public Pigeon(int positionX, int positionY, HasPosition trackedTarget) {
         super(positionX, positionY);
-        this.spawnX = positionX;
-        this.spawnY = positionY;
+        this.setInitialSpawnX(positionX);
+        this.setInitialSpawnY(positionY);
         this.trackedTarget = trackedTarget;
         this.setSpeed(1);
         this.setSprite(art.getSprite("default"));
@@ -91,7 +91,7 @@ public class Pigeon extends Enemy implements Expirable {
         super.tick(engine, game);
         final List<Tile> tiles = findCabbages(game);
         if (!this.attacking) {
-            returnToSpawn(engine, this.spawnX, this.spawnY, art);
+            returnToSpawn(engine, this.getSpawnX(), this.getSpawnY(), art);
         }
         this.move();
         if (this.attacking) {

@@ -19,10 +19,26 @@ public class EnemyManager implements Tickable, Interactable, RenderableGroup {
 
     public final ArrayList<Spawner> spawners = new ArrayList<>();
     public final ArrayList<Enemy> Birds = new ArrayList<>();
-    public int spawnX;
-    public int spawnY;
+    private int spawnX;
+    private int spawnY;
 
     public EnemyManager(Dimensions dimensions) {}
+
+    public int getSpawnX() {
+        return spawnX;
+    }
+
+    public int getSpawnY() {
+        return spawnY;
+    }
+
+    public void setSpawnX(int spawnX) {
+        this.spawnX = spawnX;
+    }
+
+    public void setSpawnY(int spawnY) {
+        this.spawnY = spawnY;
+    }
 
     public void cleanup() {
         for (int i = this.Birds.size() - 1; i >= 0; i -= 1) {

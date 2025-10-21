@@ -7,17 +7,46 @@ import engine.EngineState;
 import engine.art.sprites.SpriteGroup;
 import engine.game.HasPosition;
 
+/**
+ * This is the class of the Enemies.
+ */
 public class Enemy extends Npc {
-    public int spawnX;
-    public int spawnY;
-//    public Enemy(int x, int y) {
-//        super(x, y);
-//    }
+    private int initialSpawnX;
+    private int initialSpawnY;
 
+    /**
+     * This is the constructor of the enemy
+     * @param x - the horizontal coordinate of the enemy
+     * @param y - the vertical coordinate of the enemy
+     */
     public Enemy(int x, int y) {
-        super(x,y);
-        this.spawnX = 0;
-        this.spawnY = 0;
+        super(x, y);
+        this.initialSpawnX = x;
+        this.initialSpawnY = y;
+    }
+
+    /**
+     * Getter method of SpawnX
+     * @return spawnX
+     */
+    public int getSpawnX() {
+        return initialSpawnX;
+    }
+
+    /**
+     * Getter method of SpawnY
+     * @return spawnY
+     */
+    public int getSpawnY() {
+        return initialSpawnY;
+    }
+
+    public void setInitialSpawnX(int initialSpawnX) {
+        this.initialSpawnX = initialSpawnX;
+    }
+
+    public void setInitialSpawnY(int initialSpawnY) {
+        this.initialSpawnY = initialSpawnY;
     }
 
     @Override
@@ -28,8 +57,13 @@ public class Enemy extends Npc {
     @Override
     public void interact(EngineState state, GameState game) {}
 
+    /**
+     * This function uses the attack code for the enemy and targets an Entity
+     * @param trackedTarget - the target it is tracking
+     * @param art - the SpriteGroup of the enemy
+     */
     public void attack(HasPosition trackedTarget, SpriteGroup art) {
         changeDirection(trackedTarget.getX(), trackedTarget.getY());
-        changeSprite(trackedTarget.getY(),art);
+        changeSprite(trackedTarget.getY(), art);
     }
 }
