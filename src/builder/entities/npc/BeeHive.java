@@ -47,7 +47,7 @@ public class BeeHive extends Npc {
         //Could make a pixel to tile method
         timer.tick();
 
-        Npc npc = this.checkAndSpawnBee(game.getEnemies().Birds);
+        Npc npc = this.checkAndSpawnBee(game.getEnemies().getEnemyBirds());
         //What does this do?
         if (npc != null) {
             game.getNpcs().npcs.add(npc);

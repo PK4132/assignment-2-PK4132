@@ -49,7 +49,7 @@ public class EagleSpawner implements Spawner {
         if (this.getTimer().isFinished()) {
             game.getEnemies().setSpawnX(this.getX());
             game.getEnemies().setSpawnY(this.getY());
-            game.getEnemies().Birds.add(game.getEnemies().mkE(game.getPlayer()));
+            game.getEnemies().getEnemyBirds().add(game.getEnemies().mkE(game.getPlayer()));
         }
     }
 

@@ -17,12 +17,21 @@ import java.util.List;
 
 public class EnemyManager implements Tickable, Interactable, RenderableGroup {
 
-    public final ArrayList<Spawner> spawners = new ArrayList<>();
-    public final ArrayList<Enemy> Birds = new ArrayList<>();
+    private final ArrayList<Spawner> spawners = new ArrayList<>();
+    private final ArrayList<Enemy> enemyBirds = new ArrayList<>();
     private int spawnX;
     private int spawnY;
 
     public EnemyManager(Dimensions dimensions) {}
+
+    public ArrayList<Spawner> getSpawners() {
+        return spawners;
+    }
+
+    public ArrayList<Enemy> getEnemyBirds() {
+        return enemyBirds;
+    }
+
 
     public int getSpawnX() {
         return spawnX;
@@ -41,9 +50,9 @@ public class EnemyManager implements Tickable, Interactable, RenderableGroup {
     }
 
     public void cleanup() {
-        for (int i = this.Birds.size() - 1; i >= 0; i -= 1) {
-            if (this.Birds.get(i).isMarkedForRemoval()) {
-                this.Birds.remove(i);
+        for (int i = this.enemyBirds.size() - 1; i >= 0; i -= 1) {
+            if (this.enemyBirds.get(i).isMarkedForRemoval()) {
+                this.enemyBirds.remove(i);
             }
         }
     }
@@ -57,13 +66,13 @@ public class EnemyManager implements Tickable, Interactable, RenderableGroup {
 
     public Magpie mkM(Player player) {
         final Magpie magpie = new Magpie(this.spawnX, this.spawnY, player);
-        this.Birds.add(magpie);
+        this.enemyBirds.add(magpie);
         return magpie;
     }
 
     public Pigeon mkP(HasPosition hasPosition) {
         final Pigeon pigeon = new Pigeon(this.spawnX, this.spawnX, hasPosition);
-        this.Birds.add(pigeon);
+        this.enemyBirds.add(pigeon);
         return pigeon;
     }
 
@@ -78,7 +87,7 @@ public class EnemyManager implements Tickable, Interactable, RenderableGroup {
         for (Spawner spawner : this.spawners) {
             spawner.tick(state, game);
         }
-        for (Enemy bird : Birds) {
+        for (Enemy bird : enemyBirds) {
             if (bird instanceof Magpie temp) {
                 temp.tick(state, game);
             }
@@ -98,7 +107,7 @@ public class EnemyManager implements Tickable, Interactable, RenderableGroup {
      */
     public ArrayList<Magpie> getMagpies() {
         final ArrayList<Magpie> magpies = new ArrayList<Magpie>();
-        for (Enemy bird : Birds) {
+        for (Enemy bird : enemyBirds) {
             if (bird instanceof Magpie temp) {
                 magpies.add(temp);
             }
@@ -107,7 +116,7 @@ public class EnemyManager implements Tickable, Interactable, RenderableGroup {
     }
 
     public ArrayList<Enemy> getALl() {
-        return this.Birds;
+        return this.enemyBirds;
     }
 
     /**
@@ -123,6 +132,6 @@ public class EnemyManager implements Tickable, Interactable, RenderableGroup {
 
     @Override
     public List<Renderable> render() {
-        return new ArrayList<>(this.Birds);
+        return new ArrayList<>(this.enemyBirds);
     }
 }

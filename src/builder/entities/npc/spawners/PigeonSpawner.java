@@ -5,7 +5,6 @@ import builder.entities.resources.Cabbage;
 import builder.entities.tiles.Tile;
 
 import engine.EngineState;
-import engine.game.Entity;
 import engine.game.HasPosition;
 import engine.timing.RepeatingTimer;
 import engine.timing.TickTimer;
@@ -14,13 +13,13 @@ import java.util.List;
 
 public class PigeonSpawner implements Spawner {
 
-    private int x = 0;
-    private int y = 0;
+    private int positionX = 0;
+    private int positionY = 0;
     private final RepeatingTimer timer;
 
     public PigeonSpawner(int x, int y, int duration) {
-        this.x = x;
-        this.y = y;
+        this.positionX = x;
+        this.positionY = y;
         this.timer = new RepeatingTimer(duration);
     }
 
@@ -51,7 +50,7 @@ public class PigeonSpawner implements Spawner {
             if (this.getTimer().isFinished()) {
                 game.getEnemies().setSpawnX(this.getX());
                 game.getEnemies().setSpawnY(this.getY());
-                game.getEnemies().Birds.add(game.getEnemies().mkP(closest));
+                game.getEnemies().getEnemyBirds().add(game.getEnemies().mkP(closest));
             }
         }
     }
@@ -70,21 +69,21 @@ public class PigeonSpawner implements Spawner {
 
     @Override
     public int getX() {
-        return this.x;
+        return this.positionX;
     }
 
     @Override
     public void setX(int x) {
-        this.x = x;
+        this.positionX= x;
     }
 
     @Override
     public int getY() {
-        return this.y;
+        return this.positionY;
     }
 
     @Override
     public void setY(int y) {
-        this.y = y;
+        this.positionY = y;
     }
 }
