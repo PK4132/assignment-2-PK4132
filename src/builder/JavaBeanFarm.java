@@ -67,7 +67,7 @@ public class JavaBeanFarm implements Game {
 
     private String readAllReader(Reader reader) throws IOException {
         BufferedReader br = new BufferedReader(reader);
-         StringJoiner sb = new StringJoiner(System.lineSeparator());
+        StringJoiner sb = new StringJoiner(System.lineSeparator());
         String line;
         while ((line = br.readLine()) != null) {
             sb.add(line);
@@ -80,7 +80,8 @@ public class JavaBeanFarm implements Game {
      *
      * @param dimensions The dimensions we want for this game.
      * @param mapReader A reader the contains a description of the world map.
-     * @param detailReader A reader the contains the overlay details for the game, e.g. spawner locations.
+     * @param detailReader A reader the contains the overlay details for the game
+     *                     , e.g. spawner locations
      * @throws IOException If the game is unable to find or open the default world map file.
      * @throws WorldLoadException If the default world map file cannot be parsed successfully.
      */
@@ -93,11 +94,11 @@ public class JavaBeanFarm implements Game {
         this.npcs = new NpcManager();
         this.enemies = new EnemyManager(dimensions);
         List<String> spawners = Arrays.asList("magpiespawner", "eaglespawner", "pigeonspawner");
-        for (String spawner: spawners) {
+        for (String spawner : spawners) {
             final List<SpawnerDetails> spawnPoints =
                     OverlayBuilder.getEnemySpawnDetailsFromString(spawner, detailsContent);
-            for (SpawnerDetails spawnerDetails: spawnPoints) {
-                switch(spawner) {
+            for (SpawnerDetails spawnerDetails : spawnPoints) {
+                switch (spawner) {
                     case ("magpiespawner") -> this.enemies.add(new MagpieSpawner(
                                 spawnerDetails.getX(),
                                 spawnerDetails.getY(),
@@ -152,7 +153,16 @@ public class JavaBeanFarm implements Game {
         this.overlays.add(new ResourceOverlay(dimensions));
     }
 
-    public JavaBeanFarm(Dimensions dimensions, String mapFile, String detailsFile) throws IOException, WorldLoadException {
+    /**
+     * This is the constructor for JavaBeanFarm
+     * @param dimensions - The dimensions of the game
+     * @param mapFile - the file containing the map
+     * @param detailsFile - the file containing the details
+     * @throws IOException - if the filepath is invalid.
+     * @throws WorldLoadException - if the world is invalid.
+     */
+    public JavaBeanFarm(Dimensions dimensions, String mapFile, String detailsFile)
+            throws IOException, WorldLoadException {
         this(dimensions, new FileReader(mapFile), new FileReader(detailsFile));
     }
 
