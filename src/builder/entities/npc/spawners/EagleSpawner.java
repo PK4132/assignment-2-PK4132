@@ -11,7 +11,8 @@ import engine.timing.TickTimer;
  */
 public class EagleSpawner implements Spawner {
 
-    private int x = 0;
+    private int positionX = 0;
+    private int positionY = 0;
     private int y = 0;
     private TickTimer timer;
 
@@ -21,8 +22,8 @@ public class EagleSpawner implements Spawner {
      * @param y - this is the y Coordinate where it is spawned
      */
     public EagleSpawner(int x, int y) {
-        this.x = x;
-        this.y = y;
+        this.positionX = x;
+        this.positionY = y;
         this.timer = new RepeatingTimer(1000);
     }
 
@@ -33,8 +34,8 @@ public class EagleSpawner implements Spawner {
      * @param duration - the timer duration.
      */
     public EagleSpawner(int x, int y, int duration) {
-        this.x = x;
-        this.y = y;
+        this.positionX = x;
+        this.positionY = y;
         this.timer = new RepeatingTimer(duration);
     }
 
@@ -55,21 +56,21 @@ public class EagleSpawner implements Spawner {
 
     @Override
     public int getX() {
-        return this.x;
+        return this.positionX;
     }
 
     @Override
     public void setX(int x) {
-        this.x = x;
+        this.positionX = x;
     }
 
     @Override
     public int getY() {
-        return this.y;
+        return this.positionY;
     }
 
     @Override
     public void setY(int y) {
-        this.y = y;
+        this.positionY = y;
     }
 }

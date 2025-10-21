@@ -22,6 +22,11 @@ public class BeeHive extends Npc {
 
     private final RepeatingTimer timer = new RepeatingTimer(TIMER);
 
+    /**
+     * This is the constructor for the Beehive
+     * @param x - the horizontal coordinate for the Beehive
+     * @param y - the vertical coordinate for the Beehive
+     */
     public BeeHive(int x, int y) {
         super(x, y);
         this.setSprite(art.getSprite("default"));
@@ -52,6 +57,12 @@ public class BeeHive extends Npc {
         }
     }
 
+    /**
+     * This function creates a new GuardBee depending on if there are any enemies.
+     * It makes one guard bee per enemy.
+     * @param targets - the list of enemies
+     * @return a new GuardBee per enemy.
+     */
     public Npc checkAndSpawnBee(ArrayList<Enemy> targets) {
         for (Enemy enemy : targets) {
             if (this.distanceFrom(enemy) < DETECTION_DISTANCE && this.loaded) {

@@ -66,15 +66,13 @@ public class Cabbage extends Entity implements Interactable {
 
     /** Updates the displayed art of this entity based on the given progress value. */
     private void updateArt() {
-        this.setSprite(
-                art.getSprite(
-                        switch (this.growthState) {
-                            case 0 -> "default";
-                            case 1 -> "budding";
-                            case 2 -> "growing";
-                            case 3 -> "grown";
-                            default -> "collectable";
-                        }));
+        this.setSprite(art.getSprite(switch (this.growthState) {
+            case 0 -> "default";
+            case 1 -> "budding";
+            case 2 -> "growing";
+            case 3 -> "grown";
+            default -> "collectable";
+        }));
     }
 
     /**
