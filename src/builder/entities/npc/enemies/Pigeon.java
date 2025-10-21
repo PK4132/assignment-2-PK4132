@@ -76,6 +76,22 @@ public class Pigeon extends Enemy implements Expirable {
         return trackedTarget;
     }
 
+    private Tile findClosestTile(List<Tile> tiles) {
+        return (tiles.stream()
+                .min(Comparator.comparingInt(this::distanceFrom))
+                .orElse(tiles.getFirst()));
+    }
+
+    private void removeCabbageOnTile(Tile tile) {
+        tile.getStackedEntities().stream()
+                .filter(Cabbage.class::isInstance)
+                .map(Cabbage.class::cast)
+                .forEach(cabbage -> {
+                    cabbage.markForRemoval();
+                    this.attacking = false;
+                });
+    }
+
     @Override
     public FixedTimer getLifespan() {
         return lifespan;
@@ -105,23 +121,12 @@ public class Pigeon extends Enemy implements Expirable {
         this.lifespan.tick();
         checkLifespan(this.lifespan);
 
-        //Put these into smaller sections - private helper functions
         if (!tiles.isEmpty()) {
-            Tile closestTile = tiles.stream()
-                    .min(Comparator.comparingInt(this::distanceFrom))
-                            .orElse(tiles.getFirst());
-
+            Tile closestTile = this.findClosestTile(tiles);
             this.trackedTarget = closestTile;
-            boolean withinRange = this.distanceFrom(this.trackedTarget)
-                    < engine.getDimensions().tileSize();
+            boolean withinRange = this.isClose(trackedTarget.getX(), trackedTarget.getY(), engine);
             if (this.attacking && withinRange) {
-                closestTile.getStackedEntities().stream()
-                        .filter(Cabbage.class::isInstance)
-                        .map(Cabbage.class::cast)
-                        .forEach(cabbage -> {
-                            cabbage.markForRemoval();
-                            this.attacking = false;
-                        });
+                this.removeCabbageOnTile(closestTile);
             }
         } else { // no cabbages to get
             this.attacking = false;
