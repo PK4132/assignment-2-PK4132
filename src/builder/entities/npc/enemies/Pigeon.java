@@ -60,6 +60,10 @@ public class Pigeon extends Enemy implements Expirable {
         return attacking;
     }
 
+    /**
+     * Setter method for the boolean determing whether the pigeon attacks
+     * @param attacking - the new boolean for whether the pigeon attacks or not.
+     */
     public void setAttacking(boolean attacking) {
         this.attacking = attacking;
     }
