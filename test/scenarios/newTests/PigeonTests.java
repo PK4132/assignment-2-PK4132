@@ -106,7 +106,7 @@ public class PigeonTests {
 
     @Test
     public void attackingIsABoolean() {
-        Boolean attacking = testPigeon.attacking;
+        Boolean attacking = testPigeon.getAttacking();
         assertNotNull("Attacking should not return null", attacking);
         assertTrue("Attacking Should be a boolean", attacking instanceof Boolean);
     }
@@ -126,7 +126,7 @@ public class PigeonTests {
 
     @Test
     public void pigeonDirection() {
-        if (testPigeon.attacking) {
+        if (testPigeon.getAttacking()) {
             double deltaX = pigeonTarget.getX() - testPigeon.getX();
             double deltaY = pigeonTarget.getY() - testPigeon.getY();
             assertEquals(this.testPigeon.getDirection(), (int) Math.toDegrees(Math.atan2(deltaY, deltaX)));

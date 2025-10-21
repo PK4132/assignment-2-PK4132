@@ -25,18 +25,18 @@ public class Pigeon extends Enemy implements Expirable {
     private static final SpriteGroup art = SpriteGallery.pigeon;
     private FixedTimer lifespan = new FixedTimer(3000);
     private HasPosition trackedTarget;
-    public Boolean attacking = true;
+    private Boolean attacking = true;
 
     /**
      * This is the constructor for the Pigeon Class
-     * @param xCoordinate - this is the x Coordinate where the pigeon spawns
-     * @param yCoordinate - this is the y Coordinate where the pigeon spawns
+     * @param positionX - this is the x Coordinate where the pigeon spawns
+     * @param positionY - this is the y Coordinate where the pigeon spawns
      * @param trackedTarget - this is the target of the pigeon.
      */
-    public Pigeon(int xCoordinate, int yCoordinate, HasPosition trackedTarget) {
-        super(xCoordinate, yCoordinate);
-        this.spawnX = xCoordinate;
-        this.spawnY = yCoordinate;
+    public Pigeon(int positionX, int positionY, HasPosition trackedTarget) {
+        super(positionX, positionY);
+        this.spawnX = positionX;
+        this.spawnY = positionY;
         this.trackedTarget = trackedTarget;
         this.setSpeed(1);
         this.setSprite(art.getSprite("default"));
@@ -50,6 +50,18 @@ public class Pigeon extends Enemy implements Expirable {
     private List<Tile> findCabbages(GameState game) {
         return game.getWorld().tileSelector(tile ->
                 tile.getStackedEntities().stream().anyMatch(Cabbage.class::isInstance));
+    }
+
+    /**
+     * Accessor method for the boolean determining whether the pigeon attacks
+     * @return True or False whether Pigeon is attacking or not.
+     */
+    public Boolean getAttacking() {
+        return attacking;
+    }
+
+    public void setAttacking(boolean attacking) {
+        this.attacking = attacking;
     }
 
     /**
@@ -73,7 +85,7 @@ public class Pigeon extends Enemy implements Expirable {
     @Override
     public void tick(EngineState engine, GameState game) {
         super.tick(engine, game);
-        List<Tile> tiles = findCabbages(game);
+        final List<Tile> tiles = findCabbages(game);
         if (!this.attacking) {
             returnToSpawn(engine, this.spawnX, this.spawnY, art);
         }
@@ -92,12 +104,12 @@ public class Pigeon extends Enemy implements Expirable {
         //Put these into smaller sections - private helper functions
         if (!tiles.isEmpty()) {
             Tile closestTile = tiles.stream()
-                    .min(Comparator.comparingInt(this::distanceFrom)).
-                    orElse(tiles.getFirst());
+                    .min(Comparator.comparingInt(this::distanceFrom))
+                            .orElse(tiles.getFirst());
 
             this.trackedTarget = closestTile;
-            boolean withinRange = this.distanceFrom(this.trackedTarget) <
-                    engine.getDimensions().tileSize();
+            boolean withinRange = this.distanceFrom(this.trackedTarget)
+                    < engine.getDimensions().tileSize();
             if (this.attacking && withinRange) {
                 closestTile.getStackedEntities().stream()
                         .filter(Cabbage.class::isInstance)
