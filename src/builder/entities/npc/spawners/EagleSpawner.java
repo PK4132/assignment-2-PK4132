@@ -13,7 +13,6 @@ public class EagleSpawner implements Spawner {
 
     private int positionX = 0;
     private int positionY = 0;
-    private int y = 0;
     private TickTimer timer;
 
     /**
