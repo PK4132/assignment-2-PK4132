@@ -52,6 +52,10 @@ public class GuardBee extends Npc implements Expirable {
 
     /**
      * This function just sets the sprite of the GuardBee depending on its direction.
+     * If the angle is greater than 229 and less than 310, it will go up.
+     * If the angle is greater than 39 and less than 140, it will go down.
+     * If the angle is greater than 309 and less than 40, it will go right.
+     * If the angle is greater than 139 and less than 230, it will go left.
      */
     public void updateArtBasedOnDirection() {
         int direction = this.getDirection();

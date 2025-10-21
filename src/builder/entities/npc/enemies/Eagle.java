@@ -33,8 +33,8 @@ public class Eagle extends Enemy implements Expirable {
      */
     public Eagle(int x, int y, HasPosition trackedTarget) {
         super(x, y);
-        this.setInitialSpawnX(x);
-        this.setInitialSpawnY(y);
+        this.positionX = x;
+        this.positionY = y;
         this.attacking = true;
 
         // derive direction based on where the eagle is and the initial target is
@@ -77,9 +77,9 @@ public class Eagle extends Enemy implements Expirable {
         if (attacking) {
             attack(trackedTarget, art);
         } else {
-            returnToSpawn(engine, this.getSpawnX(), this.getSpawnY(), art);
+            returnToSpawn(engine, this.positionX, this.positionY, art);
         }
-        if (this.isMarkedForRemoval() && !(isClose(this.getSpawnX(), this.getSpawnY(), engine))) {
+        if (this.isMarkedForRemoval() && !(isClose(this.positionX, this.positionY, engine))) {
             game.getInventory().addFood(this.food);
         }
     }

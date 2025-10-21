@@ -97,26 +97,6 @@ public class WorldBuilder {
         return tiles;
     }
 
-    /**
-     * Read the provided file and attempt to create a new world based on the tile encoding in the
-     * file.
-     *
-     * <p>See {@link #fromString(Dimensions, String)} for a description of how the tile encoding is
-     * read.
-     *
-     * @param dimensions The dimensions of the world. The tile encoding must correspond to these
-     *     dimensions.
-     * @param filepath The path to a file containing a tile encoding.
-     * @return A new world containing all tiles in the specified file.
-     * @throws IOException If the file path doesn't exist or otherwise can't be read.
-     * @throws WorldLoadException If the tile encoding is invalid (according to {@link
-     *     #fromString(Dimensions, String)}).
-     */
-    public static BeanWorld fromFile(Dimensions dimensions, String filepath)
-            throws IOException, WorldLoadException {
-        String text = Files.readString(Path.of(filepath));
-        return fromTiles(fromString(dimensions, text));
-    }
 
     /**
      * Construct a new empty world, i.e. with no tiles.
