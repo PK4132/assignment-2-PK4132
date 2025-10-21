@@ -99,6 +99,15 @@ public class PigeonTests {
     }
 
     @Test
+    public void checkConstructor() {
+        assertEquals(0, testPigeon.getX());
+        assertEquals(0, testPigeon.getY());
+        assertEquals(testPigeon.getTrackedTarget(), pigeonTarget);
+    }
+
+
+
+    @Test
     public void trackedTargetNotNull() {
         testPigeon.attack(pigeonTarget, SpriteGallery.pigeon);
         assertNotNull("Target should not be null", testPigeon.getTrackedTarget());
