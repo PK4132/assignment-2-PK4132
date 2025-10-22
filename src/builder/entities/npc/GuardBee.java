@@ -28,7 +28,6 @@ public class GuardBee extends Npc implements Expirable {
      * @param trackedTarget target with a position we want this to track
      */
     public GuardBee(int positionX, int positionY, HasPosition trackedTarget) {
-        //why is there a checkstyle error?
         super(positionX, positionY);
         this.setSprite(art.getSprite("default"));
         this.trackedTarget = trackedTarget;

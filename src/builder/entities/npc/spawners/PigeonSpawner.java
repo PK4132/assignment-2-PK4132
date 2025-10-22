@@ -11,18 +11,33 @@ import engine.timing.TickTimer;
 
 import java.util.List;
 
+/**
+ * This class is the spawner for the Pigeons. It spawns a new Pigeon whenever a set RepeatingTimer
+ * is finished and if there are cabbages in the game.
+ */
 public class PigeonSpawner implements Spawner {
-
     private int positionX = 0;
     private int positionY = 0;
     private final RepeatingTimer timer;
 
+    /**
+     * This is the constructor for the PigeonSpawner
+     * @param x - the horizontal coordinate of the spawner
+     * @param y - the vertical coordinate of the spawner
+     * @param duration - the time between spawning each pigeon.
+     */
     public PigeonSpawner(int x, int y, int duration) {
         this.positionX = x;
         this.positionY = y;
         this.timer = new RepeatingTimer(duration);
     }
 
+    /**
+     * This is a helper method for finding Cabbages in the world. It does so by checking
+     * each tile's stacked entities and checking if they're an instance of Cabbage.
+     * @param game - the current state of the game
+     * @return - a list of tiles with cabbages on them
+     */
     private List<Tile> findCabbages(GameState game) {
         return game.getWorld().tileSelector(tile ->
                 tile.getStackedEntities().stream().anyMatch(Cabbage.class::isInstance));
@@ -74,7 +89,7 @@ public class PigeonSpawner implements Spawner {
 
     @Override
     public void setX(int x) {
-        this.positionX= x;
+        this.positionX = x;
     }
 
     @Override

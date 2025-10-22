@@ -41,10 +41,18 @@ public class Enemy extends Npc {
         return initialSpawnY;
     }
 
+    /**
+     * Setter method for SpawnX
+     * @param initialSpawnX - the new SpawnX
+     */
     public void setInitialSpawnX(int initialSpawnX) {
         this.initialSpawnX = initialSpawnX;
     }
 
+    /**
+     * Setter method for SpawnY
+     * @param initialSpawnY - the new SpawnY
+     */
     public void setInitialSpawnY(int initialSpawnY) {
         this.initialSpawnY = initialSpawnY;
     }
