@@ -20,6 +20,14 @@ public class GuardBee extends Npc implements Expirable {
     private static final SpriteGroup art = SpriteGallery.bee;
     private FixedTimer lifespan = new FixedTimer(300);
     private final HasPosition trackedTarget;
+    private static final int UP_MIN = 230;
+    private static final int UP_MAX = 310;
+    private static final int DOWN_MIN = 40;
+    private static final int DOWN_MAX = 140;
+    private static final int RIGHT_MIN = 310;
+    private static final int RIGHT_MAX = 40;
+    private static final int LEFT_MIN = 140;
+    private static final int LEFT_MAX = 230;
 
     /**
      * This is the constructor of the GuardBee
@@ -58,10 +66,10 @@ public class GuardBee extends Npc implements Expirable {
      */
     public void updateArtBasedOnDirection() {
         int direction = this.getDirection();
-        boolean goingUp = (direction >= 230 && direction < 310);
-        boolean goingDown = (direction >= 40 && direction < 140);
-        boolean goingRight = (direction >= 310 || direction < 40);
-        boolean goingLeft = (direction >= 140 && direction < 230);
+        boolean goingUp = (direction >= UP_MIN && direction < UP_MAX);
+        boolean goingDown = (direction >= DOWN_MIN && direction < DOWN_MAX);
+        boolean goingRight = (direction >= RIGHT_MIN || direction < RIGHT_MAX);
+        boolean goingLeft = (direction >= LEFT_MIN && direction < LEFT_MAX);
 
         if (goingDown) {
             this.setSprite(art.getSprite("down"));
