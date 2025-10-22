@@ -16,7 +16,7 @@ import engine.timing.FixedTimer;
 public class Npc extends Entity implements Interactable, Tickable, Directable {
 
     private int direction = 0;
-    private int speed = 1;
+    private double speed = 1;
 
     /**
      * This is the constructor for the NPC (inherited from Entity)
@@ -29,17 +29,17 @@ public class Npc extends Entity implements Interactable, Tickable, Directable {
 
     /**
      * Getter method for the NPC's speed
-     * @return speed - integer for the speed
+     * @return speed - double for the speed
      */
-    public int getSpeed() {
+    public double getSpeed() {
         return speed;
     }
 
     /**
      * Setter method for the NPC's speed
-     * @param speed - integer for the speed
+     * @param speed - double for the speed
      */
-    public void setSpeed(int speed) {
+    public void setSpeed(double speed) {
         this.speed = speed;
     }
 

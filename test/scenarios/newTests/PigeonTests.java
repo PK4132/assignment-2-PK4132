@@ -105,8 +105,8 @@ public class PigeonTests {
 
     @Test
     public void negativeSpeed() {
-        testPigeon.setSpeed(-1);
-        assertEquals(-1, testPigeon.getSpeed());
+        testPigeon.setSpeed(-1.2);
+        assertEquals(-1.2, testPigeon.getSpeed(), 0.001);
 
     }
 
