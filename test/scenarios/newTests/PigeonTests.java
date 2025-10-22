@@ -168,5 +168,4 @@ public class PigeonTests {
         assertNotNull("First pigeon should exist", testPigeon);
         assertNotNull("Second pigeon should exist", pigeon2);
     }
-
 }

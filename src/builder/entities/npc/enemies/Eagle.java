@@ -22,8 +22,8 @@ public class Eagle extends Enemy implements Expirable {
     private HasPosition trackedTarget;
     private boolean attacking = true;
     private int food = 0;
-    private int positionX;
-    private int positionY;
+    private final int positionX;
+    private final int positionY;
 
     /**
      * This is the constructor for Eagle.
