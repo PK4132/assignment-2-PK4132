@@ -4,13 +4,11 @@ import builder.JavaBeanFarm;
 import builder.entities.npc.enemies.Pigeon;
 import builder.entities.resources.Cabbage;
 import builder.entities.tiles.Dirt;
-import builder.inventory.TinyInventory;
 import builder.ui.SpriteGallery;
 import builder.world.WorldLoadException;
 import engine.Engine;
 import engine.game.Entity;
 import engine.game.Game;
-import engine.game.HasPosition;
 import engine.renderer.Dimensions;
 import engine.renderer.TileGrid;
 import engine.timing.FixedTimer;
@@ -55,7 +53,7 @@ public class PigeonTests {
         this.game =
                 new JavaBeanFarm(
                         dimensions,
-                        new FileReader("resources/testmaps/beeTest.map"),
+                        new FileReader("resources/testmaps/pigeonTest.map"),
                         details.toReader());
 
         data = new AnalyserManager();
@@ -147,12 +145,15 @@ public class PigeonTests {
     public void cabbageRemoved() {
         testPigeon.setX(200);
         testPigeon.setY(200);
-        boolean hasCabbage = true;
+        boolean hasCabbage = false;
         for (int i = 0; i < 5; i++) {
             testPigeon.tick(mockEngineState);
         }
         for (Entity entity: dirt.getStackedEntities()) {
-            hasCabbage = entity instanceof Cabbage;
+            if (entity instanceof Cabbage) {
+                hasCabbage = true;
+            }
+
         }
         assertFalse("Should have no cabbage on the dirt", hasCabbage);
         

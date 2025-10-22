@@ -114,7 +114,7 @@ public class Pigeon extends Enemy implements Expirable {
             if (this.trackedTarget == null) {
                 int middleCoordinate = engine.getDimensions().windowSize() / 2;
                 changeDirection(middleCoordinate, middleCoordinate);
-                changeSprite(trackedTarget.getY(), art);
+                changeSprite(middleCoordinate, art);
             }
             changeDirection(trackedTarget.getX(), trackedTarget.getY());
         }
