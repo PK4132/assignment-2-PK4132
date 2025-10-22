@@ -85,6 +85,13 @@ public class PigeonTests {
     }
 
     @Test
+    public void testNegativeSpawn() {
+        Pigeon pigeon = new Pigeon(-1,-1, cabbage);
+        assertEquals(pigeon.getSpawnX(), -1);
+        assertEquals(pigeon.getSpawnY(), -1);
+    }
+
+    @Test
     public void constructorInitialSpawn() {
         Pigeon pigeon = new Pigeon(50,50, cabbage);
         assertEquals("SpawnX should be set at 50.",50, pigeon.getSpawnX());
