@@ -62,9 +62,6 @@ public class Enemy extends Npc {
         super.tick(state, game);
     }
 
-    @Override
-    public void interact(EngineState state, GameState game) {}
-
     /**
      * This function uses the attack code for the enemy and targets an Entity
      * @param trackedTarget - the target it is tracking
