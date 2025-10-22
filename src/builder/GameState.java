@@ -26,8 +26,16 @@ public interface GameState {
      */
     World getWorld();
 
+    /**
+     * Returns the current state of the NPCs
+     * @return the NPCs
+     */
     NpcManager getNpcs();
 
+    /**
+     * Returns the current state of the Enemies
+     * @return the Enemies.
+     */
     EnemyManager getEnemies();
 
     /**

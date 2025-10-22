@@ -39,6 +39,7 @@ public class JavaBeanGameState implements GameState {
         this.enemies = enemies;
     }
 
+    @Override
     public NpcManager getNpcs() {
         return this.npcs;
     }
@@ -48,25 +49,16 @@ public class JavaBeanGameState implements GameState {
         return this.enemies;
     }
 
-    /**
-     * @stage2
-     */
     @Override
     public World getWorld() {
         return world;
     }
 
-    /**
-     * @stage1
-     */
     @Override
     public Player getPlayer() {
         return player;
     }
 
-    /**
-     * @stage3
-     */
     @Override
     public Inventory getInventory() {
         return inventory;

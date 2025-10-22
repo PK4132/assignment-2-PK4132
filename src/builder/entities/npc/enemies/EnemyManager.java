@@ -143,6 +143,7 @@ public class EnemyManager implements Tickable, Interactable, RenderableGroup {
     }
 
     /**
+     * The following function helps the Enemy Manager interact with the game.
      * @param state The state of the engine, including the mouse, keyboard information and
      *     dimension. Useful for processing keyboard presses or mouse movement.
      * @param game The state of the game, including the player and world. Can be used to query or
