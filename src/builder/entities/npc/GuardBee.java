@@ -23,18 +23,18 @@ public class GuardBee extends Npc implements Expirable {
 
     /**
      * This is the constructor of the GuardBee
-     * @param xCoordinate horizontal spawning position
-     * @param yCoordinate vertical spawning position
+     * @param positionX horizontal spawning position
+     * @param positionY vertical spawning position
      * @param trackedTarget target with a position we want this to track
      */
-    public GuardBee(int xCoordinate, int yCoordinate, HasPosition trackedTarget) {
+    public GuardBee(int positionX, int positionY, HasPosition trackedTarget) {
         //why is there a checkstyle error?
-        super(xCoordinate, yCoordinate);
+        super(positionX, positionY);
         this.setSprite(art.getSprite("default"));
         this.trackedTarget = trackedTarget;
 
-        this.spawnX = xCoordinate;
-        this.spawnY = yCoordinate;
+        this.spawnX = positionX;
+        this.spawnY = positionY;
 
         changeDirection(trackedTarget.getX(), trackedTarget.getY());
         this.setSpeed(GuardBee.SPEED);
