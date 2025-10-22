@@ -16,10 +16,21 @@ import java.util.List;
  * is finished and if there are cabbages in the game.
  */
 public class PigeonSpawner implements Spawner {
+    private static final int DEFAULT_SPAWN_INTERVAL = SpawnerConstants.PIGEON_TIMER_INTERVAL;
     private int positionX = 0;
     private int positionY = 0;
     private final RepeatingTimer timer;
 
+    /**
+     * Another constructor which calls upon the first one but already has a constant timer interval
+     * @param x - the horizontal coordinate of the spawner
+     * @param y - the vertical coordinate of the spawner.
+     */
+    public PigeonSpawner(int x, int y, RepeatingTimer timer) {
+        this.timer = timer;
+        new PigeonSpawner(x, y, DEFAULT_SPAWN_INTERVAL);
+
+    }
     /**
      * This is the constructor for the PigeonSpawner
      * @param x - the horizontal coordinate of the spawner

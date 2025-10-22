@@ -10,20 +10,18 @@ import engine.timing.TickTimer;
  * This is the class that spawns Eagles.
  */
 public class EagleSpawner implements Spawner {
-
+    private static final int DEFAULT_SPAWN_INTERVAL = SpawnerConstants.EAGLE_TIMER_INTERVAL;
     private int positionX = 0;
     private int positionY = 0;
     private TickTimer timer;
 
     /**
-     * This is a constructor for the Eagle Spawner
-     * @param x - this is the x Coordinate where it is spawned
-     * @param y - this is the y Coordinate where it is spawned
+     * Another constructor which calls upon the first one but already has a constant timer interval
+     * @param x - the horizontal coordinate of the spawner
+     * @param y - the vertical coordinate of the spawner.
      */
     public EagleSpawner(int x, int y) {
-        this.positionX = x;
-        this.positionY = y;
-        this.timer = new RepeatingTimer(1000);
+        new EagleSpawner(x, y, DEFAULT_SPAWN_INTERVAL);
     }
 
     /**

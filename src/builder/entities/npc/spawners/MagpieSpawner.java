@@ -10,11 +10,20 @@ import engine.timing.TickTimer;
  * This is the class for the spawner that spawns Magpies.
  */
 public class MagpieSpawner implements Spawner {
+    private static final int DEFAULT_SPAWN_INTERVAL = SpawnerConstants.MAGPIE_TIMER_INTERVAL;
     private int positionX = 0;
     private int positionY = 0;
     private TickTimer timer;
-
     //Method overload - need to delete other constructor?
+
+    /**
+     * Another constructor which calls upon the first one but already has a constant timer interval
+     * @param x - the horizontal coordinate of the spawner
+     * @param y - the vertical coordinate of the spawner.
+     */
+    public MagpieSpawner(int x, int y) {
+        new MagpieSpawner(x, y, DEFAULT_SPAWN_INTERVAL);
+    }
 
     /**
      * This is the constructor for the MagpieSpawner
