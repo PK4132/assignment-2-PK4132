@@ -90,6 +90,13 @@ public class OverlayBuilder {
         };
     }
 
+    /**
+     * This gets the
+     * @param spawner
+     * @param detailsContent
+     * @return
+     * @throws IOException
+     */
     public static List<SpawnerDetails> getEnemySpawnDetailsFromString(String spawner,
                                                                       String detailsContent)
             throws IOException {
@@ -101,7 +108,11 @@ public class OverlayBuilder {
         return list;
     }
 
-
+    /**
+     *
+     * @param line
+     * @return
+     */
     public static PlayerDetails extractPlayerDetailsFromLine(String line) {
         String[] chunks = line.split(" ");
         assert chunks.length == 4; // should always be 3 chunks in a correctly shaped line.
@@ -168,6 +179,7 @@ public class OverlayBuilder {
         }
         return list;
     }
+
 
     private static CabbageDetails extractCabbageDetailsFromLine(String line) {
         final String[] chunks = line.split(" ");

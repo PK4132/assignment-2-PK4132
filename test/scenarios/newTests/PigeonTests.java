@@ -13,6 +13,7 @@ import engine.game.Game;
 import engine.game.HasPosition;
 import engine.renderer.Dimensions;
 import engine.renderer.TileGrid;
+import engine.timing.FixedTimer;
 import org.junit.Before;
 import org.junit.Test;
 import scenarios.analysers.AnalyserManager;
@@ -155,6 +156,13 @@ public class PigeonTests {
         }
         assertFalse("Should have no cabbage on the dirt", hasCabbage);
         
+    }
+
+    @Test
+    public void testLifeSpan() {
+        FixedTimer timer = new FixedTimer(5000);
+        testPigeon.setLifespan(timer);
+        assertEquals(testPigeon.getLifespan(), timer);
     }
 
     @Test

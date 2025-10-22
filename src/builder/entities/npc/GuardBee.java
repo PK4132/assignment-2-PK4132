@@ -93,10 +93,10 @@ public class GuardBee extends Npc implements Expirable {
         }
         if (!game.getEnemies().getEnemyBirds().isEmpty()) {
             for (Enemy enemy : game.getEnemies().getEnemyBirds()) {
-                if (this.distanceFrom(enemy)
-                        < 300) {
+                if (this.distanceFrom(enemy) < 300) {
                     // if a magpie is close enough to a bee it will lock onto it // TODO
                     changeDirection(enemy.getX(), enemy.getY());
+                    changeSprite(enemy.getY(), art);
                     break;
                 }
             }
