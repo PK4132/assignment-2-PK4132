@@ -9,7 +9,7 @@ import engine.timing.TickTimer;
 /**
  * Abstract base class for spawners that handles common position and timer management.
  */
-public abstract class AbstractSpawner implements Spawner {
+public abstract class HelpSpawner implements Spawner {
     private int positionX;
     private int positionY;
     private TickTimer timer;
@@ -20,7 +20,7 @@ public abstract class AbstractSpawner implements Spawner {
      * @param y - the y coordinate of the spawner
      * @param duration - the timer duration between spawns
      */
-    public AbstractSpawner(int x, int y, int duration) {
+    public HelpSpawner(int x, int y, int duration) {
         this.positionX = x;
         this.positionY = y;
         this.timer = new RepeatingTimer(duration);

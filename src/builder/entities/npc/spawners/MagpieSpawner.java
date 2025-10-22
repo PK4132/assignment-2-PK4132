@@ -5,7 +5,7 @@ import builder.GameState;
 /**
  * This is the class that spawns Magpies.
  */
-public class MagpieSpawner extends AbstractSpawner {
+public class MagpieSpawner extends HelpSpawner {
     private static final int DEFAULT_SPAWN_INTERVAL = SpawnerConstants.MAGPIE_TIMER_INTERVAL;
 
     /**

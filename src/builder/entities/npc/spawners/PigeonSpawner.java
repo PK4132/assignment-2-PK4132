@@ -11,7 +11,7 @@ import java.util.List;
  * This class is the spawner for the Pigeons. It spawns a new Pigeon whenever a set RepeatingTimer
  * is finished and if there are cabbages in the game.
  */
-public class PigeonSpawner extends AbstractSpawner {
+public class PigeonSpawner extends HelpSpawner {
     private static final int DEFAULT_SPAWN_INTERVAL = SpawnerConstants.PIGEON_TIMER_INTERVAL;
 
     /**

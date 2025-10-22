@@ -6,7 +6,7 @@ import builder.GameState;
 /**
  * This is the class that spawns Eagles.
  */
-public class EagleSpawner extends AbstractSpawner {
+public class EagleSpawner extends HelpSpawner {
     private static final int DEFAULT_SPAWN_INTERVAL = SpawnerConstants.EAGLE_TIMER_INTERVAL;
 
     /**
