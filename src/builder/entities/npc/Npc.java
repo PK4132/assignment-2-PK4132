@@ -76,7 +76,7 @@ public class Npc extends Entity implements Interactable, Tickable, Directable {
 
     @Override
     public void tick(EngineState state, GameState game) {
-        this.move();
+        tick(state);
     }
 
     @Override
