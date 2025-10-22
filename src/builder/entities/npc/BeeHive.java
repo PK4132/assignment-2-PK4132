@@ -50,7 +50,7 @@ public class BeeHive extends Npc {
         Npc npc = this.checkAndSpawnBee(game.getEnemies().getEnemyBirds());
         //What does this do?
         if (npc != null) {
-            game.getNpcs().npcs.add(npc);
+            game.getNpcs().getNpcList().add(npc);
         }
         if (timer.isFinished()) {
             this.loaded = true;
