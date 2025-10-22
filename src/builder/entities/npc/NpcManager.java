@@ -68,9 +68,8 @@ public class NpcManager implements Interactable, Tickable, RenderableGroup {
     }
 
     /**
-     * Returns an ArrayList<Interactable> of interactable
-     *
-     * @return an ArrayList<Interactable> of interactable
+     * Gets all interactable NPCs
+     * @return a list of interactable NPCs
      */
     private ArrayList<Interactable> getInteractables() {
         final ArrayList<Interactable> interactables = new ArrayList<>();

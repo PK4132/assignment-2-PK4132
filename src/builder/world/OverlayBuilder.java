@@ -18,7 +18,7 @@ public class OverlayBuilder {
      *
      * @param label label we are searching for
      * @param contents file contents we are searching through
-     * @return a {@link ArrayList<String>} of lines within the searched for section.
+     * @return a {@code ArrayList<String>} of lines within the searched for section.
      * @throws IOException if the section is not found
      */
     public static List<String> getSection(String label, String contents) throws IOException {
@@ -40,6 +40,7 @@ public class OverlayBuilder {
     }
 
     /**
+     * This function extracts the details of each spawner from the line.
      * @param line line to process.
      * @return a new {@link SpawnerDetails} holding the information extracted from the line.
      */
