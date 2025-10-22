@@ -153,7 +153,7 @@ public class PigeonTests {
         for (Entity entity: dirt.getStackedEntities()) {
             hasCabbage = entity instanceof Cabbage;
         }
-        assertFalse("Should have no cabbage", hasCabbage);
+        assertFalse("Should have no cabbage on the dirt", hasCabbage);
         
     }
 

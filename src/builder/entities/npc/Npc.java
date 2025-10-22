@@ -11,7 +11,7 @@ import engine.game.HasPosition;
 import engine.timing.FixedTimer;
 
 /**
- * NPC is a form of entity that isn't controlled by the player.
+ * NPC is a form of entity that is not controlled by the player.
  */
 public class Npc extends Entity implements Interactable, Tickable, Directable {
 
