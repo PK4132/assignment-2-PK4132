@@ -15,6 +15,10 @@ import engine.renderer.Renderable;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * The following class manages all the enemies and enemy spawners. It is able to add spawners and
+ * Enemy birds to their existing list of spawners and birds.
+ */
 public class EnemyManager implements Tickable, Interactable, RenderableGroup {
 
     private final ArrayList<Spawner> spawners = new ArrayList<>();
@@ -22,33 +26,40 @@ public class EnemyManager implements Tickable, Interactable, RenderableGroup {
     private int spawnX;
     private int spawnY;
 
+    /**
+     * This is the constructor for the enemy manager
+     * @param dimensions - the dimensions of the game.
+     */
     public EnemyManager(Dimensions dimensions) {}
 
-    public ArrayList<Spawner> getSpawners() {
-        return spawners;
-    }
-
+    /**
+     * Getter method for the enemyBirds list.
+     * @return a list of enemy birds.
+     */
     public ArrayList<Enemy> getEnemyBirds() {
         return enemyBirds;
     }
 
-
-    public int getSpawnX() {
-        return spawnX;
-    }
-
-    public int getSpawnY() {
-        return spawnY;
-    }
-
+    /**
+     * Setter method for spawnX
+     * @param spawnX - the horizontal coordinate of the spawn point.
+     */
     public void setSpawnX(int spawnX) {
         this.spawnX = spawnX;
     }
 
+    /**
+     * Setter method for spawnY
+     * @param spawnY - the vertical coordinate of the spawn point
+     */
     public void setSpawnY(int spawnY) {
         this.spawnY = spawnY;
     }
 
+    /**
+     * The following function goes through the list of enemy birds and removes them if
+     * they are marked for removal.
+     */
     public void cleanup() {
         for (int i = this.enemyBirds.size() - 1; i >= 0; i -= 1) {
             if (this.enemyBirds.get(i).isMarkedForRemoval()) {
@@ -58,24 +69,40 @@ public class EnemyManager implements Tickable, Interactable, RenderableGroup {
     }
 
     /**
-     * @param spawner
+     * The following function adds a new Spawner to the existing list of spawners.
+     * @param spawner - the type of spawner to be added.
      */
     public void add(Spawner spawner) {
         this.spawners.add(spawner);
     }
 
+    /**
+     * Adds a Magpie that tracks down the player to the existing list of enemy Birds.
+     * @param player - the player it is attacking
+     * @return a new Magpie.
+     */
     public Magpie mkM(Player player) {
         final Magpie magpie = new Magpie(this.spawnX, this.spawnY, player);
         this.enemyBirds.add(magpie);
         return magpie;
     }
 
+    /**
+     * Adds a Pigeon that tracks down a certain target
+     * @param hasPosition - the position entity of the Pigeon's target
+     * @return a new Pigeon.
+     */
     public Pigeon mkP(HasPosition hasPosition) {
-        final Pigeon pigeon = new Pigeon(this.spawnX, this.spawnX, hasPosition);
+        final Pigeon pigeon = new Pigeon(this.spawnX, this.spawnY, hasPosition);
         this.enemyBirds.add(pigeon);
         return pigeon;
     }
 
+    /**
+     * Adds an Eagle that tracks down the player.
+     * @param player - the player it is attacking
+     * @return a new Eagle.
+     */
     public Eagle mkE(Player player) {
         final Eagle eagle = new Eagle(this.spawnX, this.spawnY, player);
         return eagle;
@@ -113,10 +140,6 @@ public class EnemyManager implements Tickable, Interactable, RenderableGroup {
             }
         }
         return magpies;
-    }
-
-    public ArrayList<Enemy> getALl() {
-        return this.enemyBirds;
     }
 
     /**
