@@ -1,7 +1,6 @@
-package scenarios.newTests;
+package builder.entities.npc.enemies;
 
 import builder.JavaBeanFarm;
-import builder.entities.npc.enemies.Pigeon;
 import builder.entities.resources.Cabbage;
 import builder.entities.tiles.Dirt;
 import builder.ui.SpriteGallery;
@@ -9,7 +8,6 @@ import builder.world.WorldLoadException;
 import engine.Engine;
 import engine.game.Entity;
 import engine.game.Game;
-import engine.game.HasPosition;
 import engine.renderer.Dimensions;
 import engine.renderer.TileGrid;
 import engine.timing.FixedTimer;
