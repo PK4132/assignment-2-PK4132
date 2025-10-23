@@ -66,6 +66,11 @@ public class JavaBeanFarm implements Game {
     private Inventory inventory;
     private final List<Overlay> overlays = new ArrayList<>();
 
+    /**
+     * Private helper method to create a new Instance of inventory
+     * @param playerDetails - the details of the player
+     * @param dimensions - the dimensions of the game
+     */
     private void initialiseInventory(PlayerDetails playerDetails, Dimensions dimensions) {
         int inventorySize = 5;
         this.inventory =
@@ -84,6 +89,13 @@ public class JavaBeanFarm implements Game {
         this.overlays.add(new ResourceOverlay(dimensions));
     }
 
+    /**
+     * Private helper method to initialise cabbages into the world
+     * @param detailsContent - the details of the cabbages.
+     * @param dimensions - the dimensions of the game
+     * @param playerDetails - the details of the player
+     * @throws IOException - if the detailsContent is invalid.
+     */
     private void initialiseCabbages(String detailsContent, Dimensions dimensions, PlayerDetails playerDetails) throws IOException {
         final List<CabbageDetails> cabbageSpawnPoints =
                 OverlayBuilder.getCabbageSpawnDetailsFromString(detailsContent);
