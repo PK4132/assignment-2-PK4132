@@ -20,6 +20,7 @@ import java.io.FileReader;
 import java.io.IOException;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
 
 public class GuardBeeTest {
     private GuardBee testBee;
@@ -93,7 +94,15 @@ public class GuardBeeTest {
         assertEquals(90, testBee.getDirection());
     }
 
+    @Test
+    public void ConstructorSetsSpeed() {
+        GuardBee bee = new GuardBee(0, 0, enemyPigeon);
+        assertEquals("Speed should be set to 2", 2.0, bee.getSpeed(), 0.001);
+    }
 
-
+    @Test
+    public void trackedTargetNotNull() {
+        assertNotNull("Target should not be null", testBee.getTrackedTarget());
+    }
 
 }
