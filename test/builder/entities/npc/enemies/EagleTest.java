@@ -9,6 +9,7 @@ import engine.game.Game;
 import engine.renderer.Dimensions;
 import engine.renderer.TileGrid;
 import org.junit.Before;
+import org.junit.Test;
 import scenarios.analysers.AnalyserManager;
 import scenarios.details.ScenarioDetails;
 import scenarios.mocks.MockCore;
@@ -16,6 +17,8 @@ import scenarios.mocks.MockEngineState;
 
 import java.io.FileReader;
 import java.io.IOException;
+
+import static org.junit.Assert.assertEquals;
 
 public class EagleTest {
     private Eagle testEagle;
@@ -60,5 +63,23 @@ public class EagleTest {
             core.setState(state);
             engine.tick();
         }
+    }
+
+    @Test
+    public void testConstructor() {
+        Eagle eagle = new Eagle(100, 150, cabbage);
+        assertEquals(100, eagle.getX());
+        assertEquals(150, eagle.getY());
+        assertEquals(cabbage, eagle.getTrackedTarget());
+    }
+
+    @Test
+    public void testSetterMethods() {
+        assertEquals(0, testEagle.getX());
+        assertEquals(0, testEagle.getY());
+        testEagle.setX(50);
+        testEagle.setY(100);
+        assertEquals(50, testEagle.getX());
+        assertEquals(100, testEagle.getY());
     }
 }

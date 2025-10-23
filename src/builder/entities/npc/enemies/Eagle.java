@@ -47,6 +47,10 @@ public class Eagle extends Enemy implements Expirable {
         changeDirection(trackedTarget.getX(), trackedTarget.getY());
     }
 
+    public HasPosition getTrackedTarget() {
+        return trackedTarget;
+    }
+
     @Override
     public FixedTimer getLifespan() {
         return lifespan;
