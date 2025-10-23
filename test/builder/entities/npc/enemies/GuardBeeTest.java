@@ -9,6 +9,7 @@ import engine.Engine;
 import engine.game.Game;
 import engine.renderer.Dimensions;
 import engine.renderer.TileGrid;
+import engine.timing.FixedTimer;
 import org.junit.Before;
 import org.junit.Test;
 import scenarios.analysers.AnalyserManager;
@@ -19,8 +20,7 @@ import scenarios.mocks.MockEngineState;
 import java.io.FileReader;
 import java.io.IOException;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.*;
 
 public class GuardBeeTest {
     private GuardBee testBee;
@@ -38,7 +38,7 @@ public class GuardBeeTest {
 
     @Before
     public void setUp() throws IOException, WorldLoadException {
-        enemyPigeon = new Pigeon(0, 0, null);
+        enemyPigeon = new Pigeon(200, 200, null);
         testBee = new GuardBee(0, 0, enemyPigeon);
         this.details = new ScenarioDetails(PLAYER_X, PLAYER_Y, 9, 2);
         details.addEntity(enemyPigeon);
@@ -105,4 +105,30 @@ public class GuardBeeTest {
         assertNotNull("Target should not be null", testBee.getTrackedTarget());
     }
 
+    @Test
+    public void testLifespanSetterGetter() {
+        FixedTimer timer = new FixedTimer(100);
+        testBee.setLifespan(timer);
+        assertEquals("Lifespan should be set to 100", timer, testBee.getLifespan());
+    }
+
+    @Test
+    public void movesTowardsPigeon() {
+        int initialX = testBee.getX();
+        int initialY = testBee.getY();
+
+        // Tick to allow pigeon to find and move toward cabbage
+        for (int i = 0; i < 50; i++) {
+            testBee.tick(engine.state());
+        }
+
+        int finalX = testBee.getX();
+        int finalY = testBee.getY();
+
+        // Calculate distances to cabbage
+        double initialDistance = Math.sqrt(Math.pow(200 - initialX, 2) + Math.pow(200 - initialY, 2));
+        double finalDistance = Math.sqrt(Math.pow(200 - finalX, 2) + Math.pow(200 - finalY, 2));
+
+        assertTrue("Pigeon should move closer to cabbage", finalDistance < initialDistance);
+    }
 }

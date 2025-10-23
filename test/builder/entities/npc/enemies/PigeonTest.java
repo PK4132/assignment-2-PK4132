@@ -48,8 +48,6 @@ public class PigeonTest {
         dirt.getStackedEntities().add(cabbage);
 //        details.addEntity(cabbage);
         details.addEntity(testPigeon);
-
-//        details.addPigeonSpawner(0, 0, 100);
         this.game =
                 new JavaBeanFarm(
                         dimensions,
@@ -113,16 +111,13 @@ public class PigeonTest {
     }
 
     @Test
-    public void testSpeedCanBeZero() {
+    public void setNewSpeed() {
+        testPigeon.setSpeed(2.5);
+        assertEquals(2.5, testPigeon.getSpeed(), 0.01);
         testPigeon.setSpeed(0);
         assertEquals(0, testPigeon.getSpeed(), 1);
-    }
-
-    @Test
-    public void negativeSpeed() {
         testPigeon.setSpeed(-1.2);
         assertEquals(-1.2, testPigeon.getSpeed(), 0.001);
-
     }
 
     @Test
