@@ -24,7 +24,6 @@ public class Pigeon extends Enemy implements Expirable {
 
     private static final SpriteGroup art = SpriteGallery.pigeon;
     private FixedTimer lifespan = new FixedTimer(3000);
-    private HasPosition trackedTarget;
 
     /**
      * This is the constructor for the Pigeon Class
@@ -36,7 +35,7 @@ public class Pigeon extends Enemy implements Expirable {
         super(positionX, positionY);
         this.setInitialSpawnX(positionX);
         this.setInitialSpawnY(positionY);
-        this.trackedTarget = trackedTarget;
+        this.setTrackedTarget(trackedTarget);
         this.setSpeed(1);
         this.setAttacking(true);
         this.setSprite(art.getSprite("default"));
@@ -50,15 +49,6 @@ public class Pigeon extends Enemy implements Expirable {
     private List<Tile> findCabbages(GameState game) {
         return game.getWorld().tileSelector(tile ->
                 tile.getStackedEntities().stream().anyMatch(Cabbage.class::isInstance));
-    }
-
-
-    /**
-     * This returns the pigeon's target
-     * @return trackedTarget - the pigeon's target.
-     */
-    public HasPosition getTrackedTarget() {
-        return trackedTarget;
     }
 
     private Tile findClosestTile(List<Tile> tiles) {
@@ -96,20 +86,21 @@ public class Pigeon extends Enemy implements Expirable {
         }
         this.move();
         if (this.isAttacking()) {
-            if (this.trackedTarget == null) {
+            if (this.getTrackedTarget() == null) {
                 int middleCoordinate = engine.getDimensions().windowSize() / 2;
                 changeDirection(middleCoordinate, middleCoordinate);
                 changeSprite(middleCoordinate, art);
             }
-            changeDirection(trackedTarget.getX(), trackedTarget.getY());
+            changeDirection(this.getTrackedTarget().getX(), this.getTrackedTarget().getY());
         }
         this.lifespan.tick();
         checkLifespan(this.lifespan);
 
         if (!tiles.isEmpty()) {
             Tile closestTile = this.findClosestTile(tiles);
-            this.trackedTarget = closestTile;
-            boolean withinRange = this.isClose(trackedTarget.getX(), trackedTarget.getY(), engine);
+            this.setTrackedTarget(closestTile);
+            boolean withinRange = this.isClose(this.getTrackedTarget().getX(),
+                    this.getTrackedTarget().getY(), engine);
             if (this.isAttacking() && withinRange) {
                 this.removeCabbageOnTile(closestTile);
             }

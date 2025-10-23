@@ -14,6 +14,7 @@ public class Enemy extends Npc {
     private int initialSpawnX;
     private int initialSpawnY;
     private boolean attacking = true;
+    private HasPosition trackedTarget;
 
     /**
      * This is the constructor of the enemy
@@ -22,6 +23,22 @@ public class Enemy extends Npc {
      */
     public Enemy(int x, int y) {
         super(x, y);
+    }
+
+    /**
+     * Getter method for trackedTarget
+     * @return trackedTarget
+     */
+    public HasPosition getTrackedTarget() {
+        return trackedTarget;
+    }
+
+    /**
+     * Setter method for trackedTarget
+     * @param trackedTarget - the new trackedTarget
+     */
+    public void setTrackedTarget(HasPosition trackedTarget) {
+        this.trackedTarget = trackedTarget;
     }
 
     /**

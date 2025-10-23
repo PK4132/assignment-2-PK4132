@@ -19,7 +19,6 @@ import engine.timing.FixedTimer;
 public class Eagle extends Enemy implements Expirable {
     private static final SpriteGroup art = SpriteGallery.eagle;
     private FixedTimer lifespan = new FixedTimer(5000);
-    private HasPosition trackedTarget;
     private int food = 0;
     private final int positionX;
     private final int positionY;
@@ -40,7 +39,7 @@ public class Eagle extends Enemy implements Expirable {
         int direction = 20;
         this.setDirection(direction);
         this.setSpeed(2);
-        this.trackedTarget = trackedTarget;
+        this.setTrackedTarget(trackedTarget);
 
         this.setSprite(art.getSprite("default"));
         changeDirection(trackedTarget.getX(), trackedTarget.getY());
@@ -76,7 +75,7 @@ public class Eagle extends Enemy implements Expirable {
         }
         this.move();
         if (this.isAttacking()) {
-            attack(trackedTarget, art);
+            attack(this.getTrackedTarget(), art);
         } else {
             returnToSpawn(engine, this.positionX, this.positionY, art);
         }

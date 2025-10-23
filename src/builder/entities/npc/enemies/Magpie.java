@@ -21,7 +21,7 @@ public class Magpie extends Enemy implements Expirable {
 
     private static final SpriteGroup art = SpriteGallery.magpie;
     private FixedTimer lifespan = new FixedTimer(10000);
-    private HasPosition trackedTarget;
+//    private HasPosition trackedTarget;
     private int coins = 0;
 
     private RepeatingTimer directionalUpdateTimer = new RepeatingTimer(30);
@@ -39,21 +39,12 @@ public class Magpie extends Enemy implements Expirable {
         super(positionX, positionY);
         this.spawnX = positionX;
         this.spawnY = positionY;
-        this.trackedTarget = trackedTarget;
+        this.setTrackedTarget(trackedTarget);
         this.setSprite(art.getSprite("down"));
         this.setAttacking(true);
 
         changeDirection(trackedTarget.getX(), trackedTarget.getY());
     }
-
-    /**
-     Accessor method for target the Magpie is tracking.
-     * @return the tracked target
-     */
-    public HasPosition getTrackedTarget() {
-        return trackedTarget;
-    }
-
 
     /**
      Accessor method for the integer amount of coins.
@@ -82,7 +73,7 @@ public class Magpie extends Enemy implements Expirable {
         this.lifespan.tick();
         checkLifespan(this.lifespan);
         if (this.isAttacking()) {
-            attack(trackedTarget, art);
+            attack(this.getTrackedTarget(), art);
             if (hasHitPlayer && game.getInventory().getCoins() > 0) {
                 game.getInventory().addCoins(-1);
                 this.coins += 1;

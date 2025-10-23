@@ -65,13 +65,13 @@ public class EagleTest {
         }
     }
 
-//    @Test
-//    public void testConstructor() {
-//        Eagle eagle = new Eagle(100, 150, cabbage);
-//        assertEquals(100, eagle.getX());
-//        assertEquals(150, eagle.getY());
-//        assertEquals(cabbage, );
-//    }
+    @Test
+    public void testConstructor() {
+        Eagle eagle = new Eagle(100, 150, cabbage);
+        assertEquals(100, eagle.getX());
+        assertEquals(150, eagle.getY());
+        assertEquals(cabbage, eagle.getTrackedTarget());
+    }
 
     @Test
     public void testSetterMethods() {
