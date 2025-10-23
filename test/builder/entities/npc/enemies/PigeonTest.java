@@ -82,13 +82,6 @@ public class PigeonTest {
         assertEquals(pigeon.getTrackedTarget(), cabbage);
     }
 
-//    @Test
-//    public void testNegativeSpawn() {
-//        Pigeon pigeon = new Pigeon(-1,-1, cabbage);
-//        assertEquals(pigeon.getSpawnX(), -1);
-//        assertEquals(pigeon.getSpawnY(), -1);
-//    }
-
     @Test
     public void testSetSpawn() {
         assertEquals("SpawnX should be set at 0.",0, testPigeon.getSpawnX());
@@ -111,11 +104,6 @@ public class PigeonTest {
         assertNotNull("Target should not be null", testPigeon.getTrackedTarget());
     }
 
-    public void setTarget() {
-        Pigeon pigeon = new Pigeon(0, 0, null);
-        pigeon.attack(cabbage, SpriteGallery.pigeon);
-        assertEquals("Tracked target should be cabbage", cabbage, pigeon.getTrackedTarget());
-    }
 
     @Test
     public void attackingIsABoolean() {
@@ -264,6 +252,12 @@ public class PigeonTest {
     }
 
     @Test
+    public void testAttackingFalse() {
+        testPigeon.setAttacking(false);
+        assertFalse("Pigeon should not be attacking", testPigeon.getAttacking());
+    }
+
+    @Test
     public void testPigeonMovesWhenTicked() {
         int initialX = testPigeon.getX();
         int initialY = testPigeon.getY();
@@ -282,7 +276,6 @@ public class PigeonTest {
 
     @Test
     public void testPigeonChangesDirection() {
-        int oldDirection = testPigeon.getDirection();
         testPigeon.changeDirection(200, 200);
 
         // Direction should be calculated based on target position
