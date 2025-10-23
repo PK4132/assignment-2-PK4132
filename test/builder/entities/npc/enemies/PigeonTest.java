@@ -23,7 +23,7 @@ import java.io.IOException;
 
 import static org.junit.Assert.*;
 
-public class PigeonTests {
+public class PigeonTest {
     private Pigeon testPigeon;
     private Cabbage cabbage;
     private Dirt dirt;
