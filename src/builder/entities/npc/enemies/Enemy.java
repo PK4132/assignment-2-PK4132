@@ -13,6 +13,7 @@ import engine.game.HasPosition;
 public class Enemy extends Npc {
     private int initialSpawnX;
     private int initialSpawnY;
+    private boolean attacking = true;
 
     /**
      * This is the constructor of the enemy
@@ -21,6 +22,22 @@ public class Enemy extends Npc {
      */
     public Enemy(int x, int y) {
         super(x, y);
+    }
+
+    /**
+     * Getter method for attacking
+     * @return - the attacking boolean
+     */
+    public boolean isAttacking() {
+        return attacking;
+    }
+
+    /**
+     * Setter method for attacking
+     * @param attacking - the new attacking boolean
+     */
+    public void setAttacking(boolean attacking) {
+        this.attacking = attacking;
     }
 
     /**

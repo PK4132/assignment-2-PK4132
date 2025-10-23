@@ -104,7 +104,7 @@ public class PigeonTest {
 
     @Test
     public void attackingIsABoolean() {
-        Boolean attacking = testPigeon.getAttacking();
+        Boolean attacking = testPigeon.isAttacking();
         assertNotNull("Attacking should not return null", attacking);
         assertTrue("Attacking Should be True", attacking);
     }
@@ -121,7 +121,7 @@ public class PigeonTest {
 
     @Test
     public void pigeonDirection() {
-        if (testPigeon.getAttacking()) {
+        if (testPigeon.isAttacking()) {
             double deltaX = cabbage.getX() - testPigeon.getX();
             double deltaY = cabbage.getY() - testPigeon.getY();
             testPigeon.changeDirection(cabbage.getX(), cabbage.getY());
@@ -208,13 +208,13 @@ public class PigeonTest {
     @Test
     public void testGetAttackingReturnsFalse() {
         testPigeon.setAttacking(false);
-        assertFalse("getAttacking should return false", testPigeon.getAttacking());
+        assertFalse("getAttacking should return false", testPigeon.isAttacking());
     }
 
     @Test
     public void testGetAttackingReturnsTrue() {
         testPigeon.setAttacking(true);
-        assertTrue("getAttacking should return true", testPigeon.getAttacking());
+        assertTrue("getAttacking should return true", testPigeon.isAttacking());
     }
 
     @Test
@@ -242,13 +242,13 @@ public class PigeonTest {
     @Test
     public void testAttackingTrue() {
         testPigeon.setAttacking(true);
-        assertTrue("Pigeon should be attacking", testPigeon.getAttacking());
+        assertTrue("Pigeon should be attacking", testPigeon.isAttacking());
     }
 
     @Test
     public void testAttackingFalse() {
         testPigeon.setAttacking(false);
-        assertFalse("Pigeon should not be attacking", testPigeon.getAttacking());
+        assertFalse("Pigeon should not be attacking", testPigeon.isAttacking());
     }
 
     @Test

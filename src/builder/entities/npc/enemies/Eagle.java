@@ -20,7 +20,6 @@ public class Eagle extends Enemy implements Expirable {
     private static final SpriteGroup art = SpriteGallery.eagle;
     private FixedTimer lifespan = new FixedTimer(5000);
     private HasPosition trackedTarget;
-    private boolean attacking = true;
     private int food = 0;
     private final int positionX;
     private final int positionY;
@@ -35,7 +34,7 @@ public class Eagle extends Enemy implements Expirable {
         super(x, y);
         this.positionX = x;
         this.positionY = y;
-        this.attacking = true;
+        this.setAttacking(true);
 
         // derive direction based on where the eagle is and the initial target is
         int direction = 20;
@@ -47,9 +46,7 @@ public class Eagle extends Enemy implements Expirable {
         changeDirection(trackedTarget.getX(), trackedTarget.getY());
     }
 
-    public HasPosition getTrackedTarget() {
-        return trackedTarget;
-    }
+
 
     @Override
     public FixedTimer getLifespan() {
@@ -70,15 +67,15 @@ public class Eagle extends Enemy implements Expirable {
         checkLifespan(this.lifespan);
         //Attack logic checks whether it is close to the player and hasn't attacked before.
         if (isClose(playerX, playerY, engine)
-                && this.attacking) {
+                && this.isAttacking()) {
             //ask whether this is allowed
             game.getInventory().addFood(-3);
             this.food = 3;
-            this.attacking = false;
+            this.setAttacking(false);
             this.setSpeed(4);
         }
         this.move();
-        if (attacking) {
+        if (this.isAttacking()) {
             attack(trackedTarget, art);
         } else {
             returnToSpawn(engine, this.positionX, this.positionY, art);

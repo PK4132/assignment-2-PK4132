@@ -22,7 +22,6 @@ public class Magpie extends Enemy implements Expirable {
     private static final SpriteGroup art = SpriteGallery.magpie;
     private FixedTimer lifespan = new FixedTimer(10000);
     private HasPosition trackedTarget;
-    private Boolean attacking;
     private int coins = 0;
 
     private RepeatingTimer directionalUpdateTimer = new RepeatingTimer(30);
@@ -42,7 +41,7 @@ public class Magpie extends Enemy implements Expirable {
         this.spawnY = positionY;
         this.trackedTarget = trackedTarget;
         this.setSprite(art.getSprite("down"));
-        this.attacking = true;
+        this.setAttacking(true);
 
         changeDirection(trackedTarget.getX(), trackedTarget.getY());
     }
@@ -55,13 +54,6 @@ public class Magpie extends Enemy implements Expirable {
         return trackedTarget;
     }
 
-    /**
-     Accessor method for the boolean determining whether the magpie attacks
-     * @return True or False whether Magpie is attacking or not.
-     */
-    public Boolean getAttacking() {
-        return attacking;
-    }
 
     /**
      Accessor method for the integer amount of coins.
@@ -71,13 +63,6 @@ public class Magpie extends Enemy implements Expirable {
         return coins;
     }
 
-    /**
-     * Setter method for the boolean determing whether the magpie attacks
-     * @param attacking - the new boolean for whether the magpie attacks or not.
-     */
-    public void setAttacking(Boolean attacking) {
-        this.attacking = attacking;
-    }
 
     @Override
     public FixedTimer getLifespan() {
@@ -96,12 +81,12 @@ public class Magpie extends Enemy implements Expirable {
         final boolean hasHitPlayer = isClose(player.getX(), player.getY(), engine);
         this.lifespan.tick();
         checkLifespan(this.lifespan);
-        if (this.attacking) {
+        if (this.isAttacking()) {
             attack(trackedTarget, art);
             if (hasHitPlayer && game.getInventory().getCoins() > 0) {
                 game.getInventory().addCoins(-1);
                 this.coins += 1;
-                this.attacking = false;
+                this.setAttacking(false);
                 this.setSpeed(2); // book it
             }
             if (isMarkedForRemoval()) {

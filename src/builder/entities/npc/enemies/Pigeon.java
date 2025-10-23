@@ -21,10 +21,10 @@ import java.util.List;
  * cabbage, the pigeon returns to its spawn and removes itself from the world.
  */
 public class Pigeon extends Enemy implements Expirable {
+
     private static final SpriteGroup art = SpriteGallery.pigeon;
     private FixedTimer lifespan = new FixedTimer(3000);
     private HasPosition trackedTarget;
-    private Boolean attacking = true;
 
     /**
      * This is the constructor for the Pigeon Class
@@ -38,6 +38,7 @@ public class Pigeon extends Enemy implements Expirable {
         this.setInitialSpawnY(positionY);
         this.trackedTarget = trackedTarget;
         this.setSpeed(1);
+        this.setAttacking(true);
         this.setSprite(art.getSprite("default"));
     }
 
@@ -51,21 +52,6 @@ public class Pigeon extends Enemy implements Expirable {
                 tile.getStackedEntities().stream().anyMatch(Cabbage.class::isInstance));
     }
 
-    /**
-     * Accessor method for the boolean determining whether the pigeon attacks
-     * @return True or False whether Pigeon is attacking or not.
-     */
-    public Boolean getAttacking() {
-        return attacking;
-    }
-
-    /**
-     * Setter method for the boolean determing whether the pigeon attacks
-     * @param attacking - the new boolean for whether the pigeon attacks or not.
-     */
-    public void setAttacking(boolean attacking) {
-        this.attacking = attacking;
-    }
 
     /**
      * This returns the pigeon's target
@@ -87,7 +73,7 @@ public class Pigeon extends Enemy implements Expirable {
                 .map(Cabbage.class::cast)
                 .forEach(cabbage -> {
                     cabbage.markForRemoval();
-                    this.attacking = false;
+                    this.setAttacking(false);
                 });
     }
 
@@ -105,11 +91,11 @@ public class Pigeon extends Enemy implements Expirable {
     public void tick(EngineState engine, GameState game) {
         super.tick(engine, game);
         final List<Tile> tiles = findCabbages(game);
-        if (!this.attacking) {
+        if (!this.isAttacking()) {
             returnToSpawn(engine, this.getSpawnX(), this.getSpawnY(), art);
         }
         this.move();
-        if (this.attacking) {
+        if (this.isAttacking()) {
             if (this.trackedTarget == null) {
                 int middleCoordinate = engine.getDimensions().windowSize() / 2;
                 changeDirection(middleCoordinate, middleCoordinate);
@@ -124,11 +110,11 @@ public class Pigeon extends Enemy implements Expirable {
             Tile closestTile = this.findClosestTile(tiles);
             this.trackedTarget = closestTile;
             boolean withinRange = this.isClose(trackedTarget.getX(), trackedTarget.getY(), engine);
-            if (this.attacking && withinRange) {
+            if (this.isAttacking() && withinRange) {
                 this.removeCabbageOnTile(closestTile);
             }
         } else { // no cabbages to get
-            this.attacking = false;
+            this.setAttacking(false);
         }
     }
 }
