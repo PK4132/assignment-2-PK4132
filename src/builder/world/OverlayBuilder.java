@@ -1,8 +1,6 @@
 package builder.world;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,7 +23,7 @@ public class OverlayBuilder {
         final String[] lines = contents.split("\n");
         boolean collectingLines = false;
         final List<String> section = new ArrayList<>();
-        for (int i = 0; i < contents.length(); i++) {
+        for (int i = 0; i < lines.length; i++) {
             if (collectingLines && lines[i].toLowerCase().trim().equals("end;")) {
                 return section;
             }
@@ -39,6 +37,11 @@ public class OverlayBuilder {
         throw new IOException("Section not Found!");
     }
 
+    private static int extractIntFromChunk(String[] chunk, int index) {
+        String[] parts = chunk[index].split(":");
+        return Integer.parseInt(parts[1]);
+    }
+
     /**
      * This function extracts the details of each spawner from the line.
      * @param line line to process.
@@ -47,12 +50,9 @@ public class OverlayBuilder {
     public static SpawnerDetails extractSpawnDetailsFromLine(String line) {
         String[] chunks = line.split(" ");
         assert chunks.length == 3; // should always be 3 chunks in a correctly shaped line.
-        String[] chunkX = chunks[0].split(":");
-        String[] chunkY = chunks[1].split(":");
-        String[] durationChunk = chunks[2].split(":");
-        final int x = Integer.parseInt(chunkX[1]);
-        final int y = Integer.parseInt(chunkY[1]);
-        final int duration = Integer.parseInt(durationChunk[1]);
+        final int x = extractIntFromChunk(chunks, 0);
+        final int y = extractIntFromChunk(chunks, 1);
+        final int duration = extractIntFromChunk(chunks, 2);
         return new SpawnerDetails() {
             @Override
             public int getX() {
@@ -116,14 +116,10 @@ public class OverlayBuilder {
     public static PlayerDetails extractPlayerDetailsFromLine(String line) {
         String[] chunks = line.split(" ");
         assert chunks.length == 4; // should always be 3 chunks in a correctly shaped line.
-        String[] chunkX = chunks[0].split(":");
-        String[] chunkY = chunks[1].split(":");
-        String[] coinChunk = chunks[2].split(":");
-        String[] foodChunk = chunks[3].split(":");
-        final int x = Integer.parseInt(chunkX[1]);
-        final int y = Integer.parseInt(chunkY[1]);
-        final int coins = Integer.parseInt(coinChunk[1]);
-        final int food = Integer.parseInt(foodChunk[1]);
+        final int x = extractIntFromChunk(chunks, 0);
+        final int y = extractIntFromChunk(chunks, 1);
+        final int coins = extractIntFromChunk(chunks, 2);
+        final int food = extractIntFromChunk(chunks, 3);
         return new PlayerDetails() {
             @Override
             public int getStartingFood() {

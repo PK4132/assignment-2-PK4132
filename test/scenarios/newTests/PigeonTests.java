@@ -121,7 +121,7 @@ public class PigeonTests {
     public void attackingIsABoolean() {
         Boolean attacking = testPigeon.getAttacking();
         assertNotNull("Attacking should not return null", attacking);
-        assertTrue("Attacking Should be a boolean", attacking);
+        assertTrue("Attacking Should be True", attacking);
     }
 
     @Test
