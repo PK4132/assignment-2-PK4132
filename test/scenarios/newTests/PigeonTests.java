@@ -92,10 +92,11 @@ public class PigeonTests {
     }
 
     @Test
-    public void constructorInitialSpawn() {
-        Pigeon pigeon = new Pigeon(50,50, cabbage);
-        assertEquals("SpawnX should be set at 50.",50, pigeon.getSpawnX());
-        assertEquals("SpawnY should be set at 50.", 50, pigeon.getSpawnY());
+    public void testSetSpawn() {
+        testPigeon.setInitialSpawnY(4);
+        testPigeon.setInitialSpawnX(4);
+        assertEquals("SpawnX should be set at 50.",4, testPigeon.getSpawnX());
+        assertEquals("SpawnY should be set at 50.", 4, testPigeon.getSpawnY());
     }
 
     @Test
@@ -108,6 +109,12 @@ public class PigeonTests {
     public void trackedTargetNotNull() {
         testPigeon.attack(cabbage, SpriteGallery.pigeon);
         assertNotNull("Target should not be null", testPigeon.getTrackedTarget());
+    }
+
+    public void setTarget() {
+        Pigeon pigeon = new Pigeon(0, 0, null);
+        pigeon.attack(cabbage, SpriteGallery.pigeon);
+        assertEquals("Tracked target should be cabbage", cabbage, pigeon.getTrackedTarget());
     }
 
     @Test
@@ -231,6 +238,13 @@ public class PigeonTests {
     @Test
     public void testGetLifespanNotNull() {
         assertNotNull("Lifespan should not be null", testPigeon.getLifespan());
+    }
+
+    @Test
+    public void setLifeSpan() {
+        FixedTimer timer = new FixedTimer(3000);
+        testPigeon.setLifespan(timer);
+        assertEquals("Lifespan should be set to the new timer", timer, testPigeon.getLifespan());
     }
 
     @Test
