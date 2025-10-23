@@ -46,7 +46,6 @@ public class PigeonTest {
         this.details = new ScenarioDetails(PLAYER_X, PLAYER_Y, 9, 2);
         details.addEntity(dirt);
         dirt.getStackedEntities().add(cabbage);
-//        details.addEntity(cabbage);
         details.addEntity(testPigeon);
         this.game =
                 new JavaBeanFarm(

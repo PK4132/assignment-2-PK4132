@@ -1,9 +1,7 @@
-package builder.entities.npc.enemies;
+package builder.entities.npc;
 
 import builder.JavaBeanFarm;
-import builder.entities.npc.GuardBee;
-import builder.entities.resources.Cabbage;
-import builder.entities.tiles.Dirt;
+import builder.entities.npc.enemies.Pigeon;
 import builder.world.WorldLoadException;
 import engine.Engine;
 import engine.game.Game;
