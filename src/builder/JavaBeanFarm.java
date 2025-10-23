@@ -62,8 +62,44 @@ public class JavaBeanFarm implements Game {
 
     private final BeanWorld world;
 
-    private final Inventory inventory;
+    private Inventory inventory;
     private final List<Overlay> overlays = new ArrayList<>();
+
+    private void initialiseInventory(PlayerDetails playerDetails, Dimensions dimensions) {
+        int inventorySize = 5;
+        this.inventory =
+                new TinyInventory(
+                        inventorySize,
+                        playerDetails.getStartingCoins(),
+                        playerDetails.getStartingFood());
+
+        inventory.setItem(0, new Bucket());
+        inventory.setItem(1, new Hoe());
+        inventory.setItem(2, new Jackhammer());
+        inventory.setItem(3, new HiveHammer());
+        inventory.setItem(4, new Pole());
+
+        this.overlays.add(new InventoryOverlay(dimensions, inventorySize));
+        this.overlays.add(new ResourceOverlay(dimensions));
+    }
+
+    private void initialiseCabbages(String detailsContent, Dimensions dimensions, PlayerDetails playerDetails) throws IOException {
+        final List<CabbageDetails> cabbageSpawnPoints =
+                OverlayBuilder.getCabbageSpawnDetailsFromString(detailsContent);
+        for (CabbageDetails cabbageDetails :
+                cabbageSpawnPoints) { // HACK - can I improve this?
+            final List<Tile> tiles = this.world.tilesAtPosition(
+                    cabbageDetails.getX(), cabbageDetails.getY(), dimensions);
+            for (Tile tile : tiles) {
+                if (tile instanceof Dirt) {
+                    //Hard-coding
+                    TinyInventory tempInventory = new TinyInventory(5, 100, 100);
+                    ((Dirt) tile).till();
+                    ((Dirt) tile).plant(tempInventory);
+                }
+            }
+        }
+    }
 
     private String readAllReader(Reader reader) throws IOException {
         BufferedReader br = new BufferedReader(reader);
@@ -119,38 +155,8 @@ public class JavaBeanFarm implements Game {
         }
         String worldContent = readAllReader(mapReader);
         this.world = WorldBuilder.fromTiles(WorldBuilder.fromString(dimensions, worldContent));
-
-        final List<CabbageDetails> cabbageSpawnPoints =
-                OverlayBuilder.getCabbageSpawnDetailsFromString(detailsContent);
-        for (CabbageDetails cabbageDetails :
-                cabbageSpawnPoints) { // HACK - can I improve this?
-            final List<Tile> tiles = this.world.tilesAtPosition(
-                    cabbageDetails.getX(), cabbageDetails.getY(), dimensions);
-            for (Tile tile : tiles) {
-                if (tile instanceof Dirt) {
-                    //Hard-coding
-                    TinyInventory tempInventory = new TinyInventory(5, 100, 100);
-                    ((Dirt) tile).till();
-                    ((Dirt) tile).plant(tempInventory);
-                }
-            }
-        }
-
-        int inventorySize = 5;
-        this.inventory =
-                new TinyInventory(
-                        inventorySize,
-                        playerDetails.getStartingCoins(),
-                        playerDetails.getStartingFood());
-
-        inventory.setItem(0, new Bucket());
-        inventory.setItem(1, new Hoe());
-        inventory.setItem(2, new Jackhammer());
-        inventory.setItem(3, new HiveHammer());
-        inventory.setItem(4, new Pole());
-
-        this.overlays.add(new InventoryOverlay(dimensions, inventorySize));
-        this.overlays.add(new ResourceOverlay(dimensions));
+        initialiseCabbages(detailsContent, dimensions, playerDetails);
+        initialiseInventory(playerDetails, dimensions);
     }
 
     /**

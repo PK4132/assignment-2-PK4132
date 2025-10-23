@@ -179,10 +179,8 @@ public class OverlayBuilder {
 
     private static CabbageDetails extractCabbageDetailsFromLine(String line) {
         final String[] chunks = line.split(" ");
-        String[] chunkX = chunks[0].split(":");
-        String[] chunkY = chunks[1].split(":");
-        final int x = Integer.parseInt(chunkX[1]);
-        final int y = Integer.parseInt(chunkY[1]);
+        final int x = extractIntFromChunk(chunks, 0);
+        final int y = extractIntFromChunk(chunks, 1);
         return new CabbageDetails() {
             @Override
             public int getX() {
