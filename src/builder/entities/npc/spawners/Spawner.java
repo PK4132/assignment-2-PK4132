@@ -12,7 +12,10 @@ import engine.timing.TickTimer;
  * {@link builder.entities.npc.enemies.Enemy}s
  */
 public interface Spawner extends HasPosition, Tickable {
-
+    /**
+     * Getter method for the timer of the spawner.
+     * @return - the TickTimer associated with the spawner
+     */
     public TickTimer getTimer();
 
     @Override

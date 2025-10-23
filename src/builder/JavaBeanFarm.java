@@ -96,7 +96,8 @@ public class JavaBeanFarm implements Game {
      * @param playerDetails - the details of the player
      * @throws IOException - if the detailsContent is invalid.
      */
-    private void initialiseCabbages(String detailsContent, Dimensions dimensions, PlayerDetails playerDetails) throws IOException {
+    private void initialiseCabbages(String detailsContent, Dimensions dimensions,
+                                    PlayerDetails playerDetails) throws IOException {
         final List<CabbageDetails> cabbageSpawnPoints =
                 OverlayBuilder.getCabbageSpawnDetailsFromString(detailsContent);
         for (CabbageDetails cabbageDetails :

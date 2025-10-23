@@ -28,6 +28,12 @@ public class TinyInventory implements Inventory {
         contents = new Item[size];
     }
 
+    /**
+     * Constuctor method for a new tiny inventory
+     * @param size - the size of the inventory
+     * @param coins - the amount of coins
+     * @param food - the amount of food.
+     */
     public TinyInventory(int size, int coins, int food) {
         assert size <= 10;
         contents = new Item[size];

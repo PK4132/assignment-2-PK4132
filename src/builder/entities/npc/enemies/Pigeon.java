@@ -21,7 +21,6 @@ import java.util.List;
  * cabbage, the pigeon returns to its spawn and removes itself from the world.
  */
 public class Pigeon extends Enemy implements Expirable {
-
     private static final SpriteGroup art = SpriteGallery.pigeon;
     private FixedTimer lifespan = new FixedTimer(3000);
     private HasPosition trackedTarget;

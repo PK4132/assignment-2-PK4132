@@ -43,9 +43,9 @@ public class OverlayBuilder {
     }
 
     /**
-     * This function extracts the details of each spawner from the line.
-     * @param line line to process.
-     * @return a new {@link SpawnerDetails} holding the information extracted from the line.
+     * This gets the spawner details from the given string.
+     * @param line - the line containing the details of the spawner
+     * @return a SpawnerDetails representing the spawner found in the line
      */
     public static SpawnerDetails extractSpawnDetailsFromLine(String line) {
         String[] chunks = line.split(" ");
@@ -91,11 +91,11 @@ public class OverlayBuilder {
     }
 
     /**
-     * This gets the
-     * @param spawner
-     * @param detailsContent
-     * @return
-     * @throws IOException
+     * This gets the spawner details from the given string.
+     * @param spawner - the spawner type (e.g. "magpiespawner")
+     * @param detailsContent - the details of the spawner
+     * @return a List of SpawnerDetails representing the spawners found in the detailsContent
+     * @throws IOException if either the spawner or detailsContent are invalid.
      */
     public static List<SpawnerDetails> getEnemySpawnDetailsFromString(String spawner,
                                                                       String detailsContent)
@@ -109,9 +109,9 @@ public class OverlayBuilder {
     }
 
     /**
-     *
-     * @param line
-     * @return
+     * This function extracts the player details from a given line
+     * @param line the line to extract the player details from
+     * @return a new PlayerDetails with the details from the line.
      */
     public static PlayerDetails extractPlayerDetailsFromLine(String line) {
         String[] chunks = line.split(" ");
@@ -158,6 +158,13 @@ public class OverlayBuilder {
         };
     }
 
+    /**
+     * THis function calls upon the extractPlayerDetailsFromLine function to get the player details
+     * from the given detailsContent string.
+     * @param detailsContent - the string of player details
+     * @return - a new PlayerDetails with the details from the detailsContent
+     * @throws IOException - if the detailsContent is invalid.
+     */
     public static PlayerDetails getPlayerDetailsFromFile(String detailsContent) throws IOException {
         List<String> section = OverlayBuilder.getSection("chickenFarmer", detailsContent);
         assert section.size()
@@ -166,6 +173,13 @@ public class OverlayBuilder {
         return OverlayBuilder.extractPlayerDetailsFromLine(entry);
     }
 
+    /**
+     * This function calls upon the getCabbageSpawnDetailsFromLine function to get the cabbage
+     * from the given detailsContent string.
+     * @param detailsContent - the string containing the cabbage details
+     * @return a new list of CabbageDetails representing the cabbage spawn details found
+     * @throws IOException - if the detailsContent is invalid.
+     */
     public static List<CabbageDetails> getCabbageSpawnDetailsFromString(String detailsContent)
             throws IOException {
         final List<String> section = OverlayBuilder.getSection("cabbages", detailsContent);
@@ -176,7 +190,11 @@ public class OverlayBuilder {
         return list;
     }
 
-
+    /**
+     * This function extracts the cabbage details from a given line
+     * @param line - the line which contains the cabbage details
+     * @return - the CabbageDetails representing the cabbage found in the line.
+     */
     private static CabbageDetails extractCabbageDetailsFromLine(String line) {
         final String[] chunks = line.split(" ");
         final int x = extractIntFromChunk(chunks, 0);

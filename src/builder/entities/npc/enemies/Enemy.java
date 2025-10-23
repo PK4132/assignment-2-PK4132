@@ -21,8 +21,6 @@ public class Enemy extends Npc {
      */
     public Enemy(int x, int y) {
         super(x, y);
-//        this.initialSpawnX = x;
-//        this.initialSpawnY = y;
     }
 
     /**

@@ -14,12 +14,21 @@ import engine.timing.RepeatingTimer;
 
 import java.util.ArrayList;
 
+/**
+ * The Scarecrow class is an NPC that stops the Magpies and Pigeons from attacking when they
+ * are within a certain radius.
+ */
 public class Scarecrow extends Npc {
     private static final int DEFAULT_SPAWN_INTERVAL = SpawnerConstants.SCARECROW_TIMER_INTERVAL;
     private final RepeatingTimer timer = new RepeatingTimer(DEFAULT_SPAWN_INTERVAL);
     public static final int COIN_COST = 2;
     private static final SpriteGroup art = SpriteGallery.scarecrow;
 
+    /**
+     * This is the Scarecrow's constructor
+     * @param x - the horizontal coordinate of the scarecrow
+     * @param y - the vertical coordinate of the scarecrow
+     */
     public Scarecrow(int x, int y) {
         super(x, y);
         this.setSprite(art.getSprite("default"));

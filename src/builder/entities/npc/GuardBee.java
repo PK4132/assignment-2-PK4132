@@ -47,6 +47,10 @@ public class GuardBee extends Npc implements Expirable {
         this.setSpeed(GuardBee.SPEED);
     }
 
+    /**
+     * Getter method for the tracked target
+     * @return the tracked target of the GuardBee.
+     */
     public HasPosition getTrackedTarget() {
         return trackedTarget;
     }

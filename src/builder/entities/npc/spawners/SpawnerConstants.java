@@ -1,5 +1,9 @@
 package builder.entities.npc.spawners;
 
+/**
+ * THe following class holds the constants for the spawner timers. Allows these to be called
+ * upon rather than being hardcoded.
+ */
 public class SpawnerConstants {
     public static final int BEEHIVE_TIMER_INTERVAL = 240;
     public static final int SCARECROW_TIMER_INTERVAL = 300;
