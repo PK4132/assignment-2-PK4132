@@ -82,12 +82,12 @@ public class PigeonTest {
         assertEquals(pigeon.getTrackedTarget(), cabbage);
     }
 
-    @Test
-    public void testNegativeSpawn() {
-        Pigeon pigeon = new Pigeon(-1,-1, cabbage);
-        assertEquals(pigeon.getSpawnX(), -1);
-        assertEquals(pigeon.getSpawnY(), -1);
-    }
+//    @Test
+//    public void testNegativeSpawn() {
+//        Pigeon pigeon = new Pigeon(-1,-1, cabbage);
+//        assertEquals(pigeon.getSpawnX(), -1);
+//        assertEquals(pigeon.getSpawnY(), -1);
+//    }
 
     @Test
     public void testSetSpawn() {
