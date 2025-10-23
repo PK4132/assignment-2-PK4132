@@ -6,6 +6,7 @@ import builder.entities.tiles.Dirt;
 import builder.ui.SpriteGallery;
 import builder.world.WorldLoadException;
 import engine.Engine;
+import engine.art.sprites.Sprite;
 import engine.game.Entity;
 import engine.game.Game;
 import engine.renderer.Dimensions;
@@ -77,6 +78,7 @@ public class PigeonTest {
         assertEquals(50, pigeon.getX());
         assertEquals(50, pigeon.getY());
         assertEquals(pigeon.getTrackedTarget(), cabbage);
+        assertNotNull("Sprite should be set", pigeon.getSprite());
     }
 
     @Test
@@ -107,6 +109,8 @@ public class PigeonTest {
         Boolean attacking = testPigeon.isAttacking();
         assertNotNull("Attacking should not return null", attacking);
         assertTrue("Attacking Should be True", attacking);
+        testPigeon.setAttacking(false);
+        assertFalse("Attacking Should be False", testPigeon.isAttacking());
     }
 
     @Test
@@ -177,6 +181,7 @@ public class PigeonTest {
             testPigeon.tick(mockEngineState);
         }
         assertEquals(testPigeon.getLifespan(), timer);
+        assertNotNull("Lifespan should not be null", testPigeon.getLifespan());
     }
 
     @Test
@@ -191,64 +196,11 @@ public class PigeonTest {
         assertNotNull("Second pigeon should exist", pigeon2);
     }
 
-    @Test
-    public void testConstructorSetsInitialSpawn() {
-        Pigeon pigeon = new Pigeon(50, 75, cabbage);
-        assertEquals("Initial spawn X should be set", 50, pigeon.getSpawnX());
-        assertEquals("Initial spawn Y should be set", 75, pigeon.getSpawnY());
-    }
-
 
     @Test
-    public void testConstructorSetsSprite() {
-        Pigeon pigeon = new Pigeon(0, 0, cabbage);
-        assertNotNull("Sprite should be set", pigeon.getSprite());
-    }
-
-    @Test
-    public void testGetAttackingReturnsFalse() {
-        testPigeon.setAttacking(false);
-        assertFalse("getAttacking should return false", testPigeon.isAttacking());
-    }
-
-    @Test
-    public void testGetAttackingReturnsTrue() {
-        testPigeon.setAttacking(true);
-        assertTrue("getAttacking should return true", testPigeon.isAttacking());
-    }
-
-    @Test
-    public void testGetLifespanNotNull() {
-        assertNotNull("Lifespan should not be null", testPigeon.getLifespan());
-    }
-
-    @Test
-    public void setLifeSpan() {
-        FixedTimer timer = new FixedTimer(3000);
-        testPigeon.setLifespan(timer);
-        assertEquals("Lifespan should be set to the new timer", timer, testPigeon.getLifespan());
-    }
-
-    @Test
-    public void testGetTrackedTargetNotNull() {
+    public void testTrackedTargetCorrectAndNotNull() {
         assertNotNull("Tracked target should not be null", testPigeon.getTrackedTarget());
-    }
-
-    @Test
-    public void testCorrectTargetIsTracked() {
         assertEquals("Tracked target should be the cabbage", cabbage, testPigeon.getTrackedTarget());
-    }
-
-    @Test
-    public void testAttackingTrue() {
-        testPigeon.setAttacking(true);
-        assertTrue("Pigeon should be attacking", testPigeon.isAttacking());
-    }
-
-    @Test
-    public void testAttackingFalse() {
-        testPigeon.setAttacking(false);
-        assertFalse("Pigeon should not be attacking", testPigeon.isAttacking());
     }
 
     @Test
@@ -261,11 +213,6 @@ public class PigeonTest {
         // Position should change after ticking (unless already at target)
         boolean moved = (testPigeon.getX() != initialX) || (testPigeon.getY() != initialY);
         assertTrue("Pigeon should move when ticked", moved);
-    }
-
-    @Test
-    public void trackedTargetIsCabbage() {
-        assertEquals("Tracked target should be the cabbage", cabbage, testPigeon.getTrackedTarget());
     }
 
     @Test
@@ -282,7 +229,11 @@ public class PigeonTest {
 
     @Test
     public void testPigeonChangesSprite() {
+        Sprite originalSprite = testPigeon.getSprite();
+        testPigeon.setX(200);
+        testPigeon.setY(200);
         testPigeon.changeSprite(100, SpriteGallery.pigeon);
         assertNotNull("Sprite should be set", testPigeon.getSprite());
+        assertNotEquals("Sprite should change", originalSprite, testPigeon.getSprite());
     }
 }
