@@ -5,15 +5,18 @@ import builder.entities.npc.enemies.Enemy;
 import builder.entities.npc.enemies.EnemyManager;
 import builder.entities.npc.enemies.Magpie;
 import builder.entities.npc.enemies.Pigeon;
+import builder.entities.npc.spawners.SpawnerConstants;
 import builder.ui.SpriteGallery;
 
 import engine.EngineState;
 import engine.art.sprites.SpriteGroup;
+import engine.timing.RepeatingTimer;
 
 import java.util.ArrayList;
 
 public class Scarecrow extends Npc {
-
+    private static final int DEFAULT_SPAWN_INTERVAL = SpawnerConstants.SCARECROW_TIMER_INTERVAL;
+    private final RepeatingTimer timer = new RepeatingTimer(DEFAULT_SPAWN_INTERVAL);
     public static final int COIN_COST = 2;
     private static final SpriteGroup art = SpriteGallery.scarecrow;
 
@@ -25,6 +28,7 @@ public class Scarecrow extends Npc {
 
     @Override
     public void tick(EngineState state) {
+        timer.tick();
         super.tick(state);
     }
 

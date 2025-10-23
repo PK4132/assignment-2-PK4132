@@ -2,6 +2,7 @@ package builder.entities.npc;
 
 import builder.GameState;
 import builder.entities.npc.enemies.Enemy;
+import builder.entities.npc.spawners.SpawnerConstants;
 import builder.ui.SpriteGallery;
 
 import engine.EngineState;
@@ -12,15 +13,16 @@ import java.util.ArrayList;
 
 /** Spawns bees it fires at enemy's within a set range */
 public class BeeHive extends Npc {
+    private static final int DEFAULT_SPAWN_INTERVAL = SpawnerConstants.BEEHIVE_TIMER_INTERVAL;
+
 
     public static final int DETECTION_DISTANCE = 350;
-    public static final int TIMER = 240;
     public static final int FOOD_COST = 2;
     public static final int COIN_COST = 2;
     private static final SpriteGroup art = SpriteGallery.hive;
     private boolean loaded = true;
 
-    private final RepeatingTimer timer = new RepeatingTimer(TIMER);
+    private final RepeatingTimer timer = new RepeatingTimer(DEFAULT_SPAWN_INTERVAL);
 
     /**
      * This is the constructor for the Beehive
