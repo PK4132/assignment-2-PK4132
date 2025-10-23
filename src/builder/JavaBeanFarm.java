@@ -5,6 +5,7 @@ import builder.entities.npc.enemies.EnemyManager;
 import builder.entities.npc.spawners.EagleSpawner;
 import builder.entities.npc.spawners.MagpieSpawner;
 import builder.entities.npc.spawners.PigeonSpawner;
+import builder.entities.npc.spawners.SpawnerFactory;
 import builder.entities.tiles.Dirt;
 import builder.entities.tiles.Tile;
 import builder.inventory.*;
@@ -129,30 +130,8 @@ public class JavaBeanFarm implements Game {
         this.playerManager = new PlayerManager(playerDetails.getX(), playerDetails.getY());
         this.npcs = new NpcManager();
         this.enemies = new EnemyManager(dimensions);
-        List<String> spawners = Arrays.asList("magpiespawner", "eaglespawner", "pigeonspawner");
-        for (String spawner : spawners) {
-            final List<SpawnerDetails> spawnPoints =
-                    OverlayBuilder.getEnemySpawnDetailsFromString(spawner, detailsContent);
-            for (SpawnerDetails spawnerDetails : spawnPoints) {
-                switch (spawner) {
-                    case ("magpiespawner") -> this.enemies.add(new MagpieSpawner(
-                                spawnerDetails.getX(),
-                                spawnerDetails.getY(),
-                                spawnerDetails.getDuration()
-                        ));
-                    case ("eaglespawner") -> this.enemies.add(new EagleSpawner(
-                                spawnerDetails.getX(),
-                                spawnerDetails.getY(),
-                                spawnerDetails.getDuration()
-                        ));
-                    case ("pigeonspawner") -> this.enemies.add(new PigeonSpawner(
-                                spawnerDetails.getX(),
-                                spawnerDetails.getY(),
-                                spawnerDetails.getDuration()
-                        ));
-                }
-            }
-        }
+        SpawnerFactory spawnerFactory = new SpawnerFactory();
+        spawnerFactory.loadSpawners(detailsContent, this.enemies);
         String worldContent = readAllReader(mapReader);
         this.world = WorldBuilder.fromTiles(WorldBuilder.fromString(dimensions, worldContent));
         initialiseCabbages(detailsContent, dimensions, playerDetails);
