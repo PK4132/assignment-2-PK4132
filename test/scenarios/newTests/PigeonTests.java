@@ -93,10 +93,12 @@ public class PigeonTests {
 
     @Test
     public void testSetSpawn() {
-        testPigeon.setInitialSpawnY(4);
-        testPigeon.setInitialSpawnX(4);
-        assertEquals("SpawnX should be set at 50.",4, testPigeon.getSpawnX());
-        assertEquals("SpawnY should be set at 50.", 4, testPigeon.getSpawnY());
+        assertEquals("SpawnX should be set at 0.",0, testPigeon.getSpawnX());
+        assertEquals("SpawnY should be set at 0.", 0, testPigeon.getSpawnY());
+        testPigeon.setInitialSpawnY(50);
+        testPigeon.setInitialSpawnX(50);
+        assertEquals("SpawnX should be set at 50.",50, testPigeon.getSpawnX());
+        assertEquals("SpawnY should be set at 50.", 50, testPigeon.getSpawnY());
     }
 
     @Test
