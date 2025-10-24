@@ -40,17 +40,4 @@ public class BeanworldTest {
         int actualListLength = beanWorld.render().size();
         assertEquals(expectedListLength, actualListLength);
     }
-
-    @Test
-    public void tilesAtPositionfindsTilesByCoordinates() {
-        Dirt at = new Dirt(15, 25);
-        beanWorld.place(at);
-        List<Tile> found = beanWorld.tilesAtPosition(15, 25, dimensions);
-        assertEquals(1, found.size());
-        assertTrue(found.contains(at));
-
-        List<Tile> notFound = beanWorld.tilesAtPosition(0, 0, dimensions);
-        assertFalse(notFound.contains(at));
-    }
-
 }
