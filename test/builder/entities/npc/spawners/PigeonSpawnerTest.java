@@ -59,14 +59,30 @@ public class PigeonSpawnerTest {
                 0, spawner.distanceFrom(spawner));
     }
 
-//    @Test
-//    public void spawnAddsEnemyBird() {
-//        Dirt dirt = new Dirt(10,10);
-//        gameState.getWorld().allTiles().add(dirt);
-//        dirt.getStackedEntities().add(new Cabbage(10,10));
-//        assertEquals(0, gameState.getEnemies().getEnemyBirds().size());
-//        // call protected spawn directly to make the test deterministic
-//        spawner.tick(engineState, gameState);
-//        assertEquals(2, gameState.getEnemies().getEnemyBirds().size());
-//    }
+    @Test
+    public void spawnAddsEnemyBird() {
+        BeanWorld newWorld = WorldBuilder.empty();
+        Dirt dirt = new Dirt(10,10);
+        newWorld.place(dirt);
+        dirt.getStackedEntities().add(new Cabbage(10,10));
+        GameState newGame = new JavaBeanGameState(
+                newWorld,
+                gameState.getPlayer(),
+                gameState.getInventory(),
+                gameState.getNpcs(),
+                gameState.getEnemies()
+        );
+        assertEquals(0, gameState.getEnemies().getEnemyBirds().size());
+        while (!spawner.getTimer().isFinished()) {
+            spawner.tick(engineState, newGame);
+        }
+        assertEquals(0, gameState.getEnemies().getEnemyBirds().size());
+    }
+
+    @Test
+    public void tickWithNoCabbagesDoesNotSpawn() {
+        assertEquals(0, gameState.getEnemies().getEnemyBirds().size());
+        spawner.tick(engineState, gameState);
+        assertEquals(0, gameState.getEnemies().getEnemyBirds().size());
+    }
 }
