@@ -28,6 +28,14 @@ public class EagleSpawner extends HelpSpawner {
         super(x, y, duration);
     }
 
+    /**
+     * Gets the default spawn interval for the Eagle Spawner
+     * @return - the default spawn interval
+     */
+    public int getDefaultSpawnInterval() {
+        return DEFAULT_SPAWN_INTERVAL;
+    }
+
     @Override
     protected void spawn(GameState game) {
         game.getEnemies().getEnemyBirds().add(game.getEnemies().mkE(game.getPlayer()));

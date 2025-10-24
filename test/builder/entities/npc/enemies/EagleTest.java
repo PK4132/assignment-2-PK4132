@@ -322,6 +322,7 @@ public class EagleTest {
 
     @Test
     public void tickDoesNotReturnFoodWhenMarkedButAtSpawn() {
+        // Eagle steals food first
         testEagle.setX(PLAYER_X);
         testEagle.setY(PLAYER_Y);
         testEagle.setAttacking(true);

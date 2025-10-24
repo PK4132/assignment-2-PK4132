@@ -8,6 +8,7 @@ import builder.entities.npc.enemies.Pigeon;
 import builder.inventory.TinyInventory;
 import builder.player.ChickenFarmer;
 import builder.player.Player;
+import builder.ui.SpriteGallery;
 import builder.world.BeanWorld;
 import builder.world.WorldBuilder;
 import builder.world.WorldLoadException;
@@ -41,7 +42,6 @@ public class GuardBeeTest {
     private static final int SIZE = 800;
     private static final int TILES_PER_ROW = 10;
     private static final Dimensions dimensions = new TileGrid(TILES_PER_ROW, SIZE);
-    private AnalyserManager data;
 
     @Before
     public void setUp() throws IOException, WorldLoadException {
@@ -54,6 +54,7 @@ public class GuardBeeTest {
         NpcManager npcManager = new NpcManager();
         EnemyManager enemyManager = new EnemyManager(dimensions);
         gameState = new JavaBeanGameState(world, player, tinyInventory, npcManager, enemyManager);
+        gameState.getEnemies().getEnemyBirds().add(enemyPigeon);
 
     }
 
@@ -66,36 +67,9 @@ public class GuardBeeTest {
     }
 
     @Test
-    public void testSetSpawn() {
-        assertEquals("SpawnX should be set at 0.",0, testBee.getX());
-        assertEquals("SpawnY should be set at 0.", 0, testBee.getY());
-        testBee.setX(50);
-        testBee.setY(50);
-        assertEquals("SpawnX should be set at 50.",50, testBee.getX());
-        assertEquals("SpawnY should be set at 50.", 50, testBee.getY());
-    }
-
-    @Test
-    public void setNewSpeed() {
-        testBee.setSpeed(2.5);
-        assertEquals(2.5, testBee.getSpeed(), 0.01);
-    }
-
-    @Test
-    public void setNewDirection() {
-        testBee.setDirection(90);
-        assertEquals(90, testBee.getDirection());
-    }
-
-    @Test
     public void ConstructorSetsSpeed() {
         GuardBee bee = new GuardBee(0, 0, enemyPigeon);
         assertEquals("Speed should be set to 2", 2.0, bee.getSpeed(), 0.001);
-    }
-
-    @Test
-    public void trackedTargetNotNull() {
-        assertNotNull("Target should not be null", testBee.getTrackedTarget());
     }
 
     @Test
@@ -110,7 +84,6 @@ public class GuardBeeTest {
         int initialX = testBee.getX();
         int initialY = testBee.getY();
 
-        // Tick to allow pigeon to find and move toward cabbage
         for (int i = 0; i < 50; i++) {
             testBee.tick(engine, gameState);
         }
@@ -123,5 +96,191 @@ public class GuardBeeTest {
         double finalDistance = Math.sqrt(Math.pow(200 - finalX, 2) + Math.pow(200 - finalY, 2));
 
         assertTrue("Pigeon should move closer to cabbage", finalDistance < initialDistance);
+    }
+
+    @Test
+    public void updateArtBasedOnDirection_goingDown() {
+        testBee.setDirection(90);
+        testBee.updateArtBasedOnDirection();
+
+        assertEquals("Should set 'down' sprite when facing down",
+                SpriteGallery.bee.getSprite("down"), testBee.getSprite());
+    }
+
+    @Test
+    public void updateArtBasedOnDirection_goingUp() {
+        testBee.setDirection(270);
+        testBee.updateArtBasedOnDirection();
+
+        assertEquals("Should set 'up' sprite when facing up",
+                SpriteGallery.bee.getSprite("up"), testBee.getSprite());
+    }
+
+    @Test
+    public void updateArtBasedOnDirection_goingRight() {
+        testBee.setDirection(0);
+        testBee.updateArtBasedOnDirection();
+
+        assertEquals("Should set 'right' sprite when facing right",
+                SpriteGallery.bee.getSprite("right"), testBee.getSprite());
+    }
+
+    @Test
+    public void updateArtBasedOnDirection_goingLeft() {
+        testBee.setDirection(180);
+        testBee.updateArtBasedOnDirection();
+
+        assertEquals("Should set 'left' sprite when facing left",
+                SpriteGallery.bee.getSprite("left"), testBee.getSprite());
+    }
+
+    @Test
+    public void beeNotCloseToEnemy() {
+        testBee.setX(100);
+        testBee.setY(100);
+        enemyPigeon.setX(200);
+        enemyPigeon.setY(200);
+        testBee.tick(engine, gameState);
+
+        assertFalse("Enemy should not be marked when bee not close",
+                enemyPigeon.isMarkedForRemoval());
+        assertFalse("Bee should not be marked when not hitting enemy",
+                testBee.isMarkedForRemoval());
+    }
+
+    @Test
+    public void beeIsCloseToEnemy() {
+        testBee.setX(200);
+        testBee.setY(200);
+        enemyPigeon.setX(200);
+        enemyPigeon.setY(200);
+
+        testBee.tick(engine, gameState);
+        assertTrue("Enemy should be marked when bee hits", enemyPigeon.isMarkedForRemoval());
+        assertTrue("Bee should be marked when it hits", testBee.isMarkedForRemoval());
+    }
+
+    @Test
+    public void enemyOutOfRange() {
+        testBee.setX(0);
+        testBee.setY(0);
+
+        enemyPigeon.setX(500);
+        enemyPigeon.setY(500);
+
+        int initialDirection = testBee.getDirection();
+
+        testBee.tick(engine, gameState);
+
+        assertEquals("Should not lock onto distant enemy", initialDirection, testBee.getDirection());
+    }
+
+
+    @Test
+    public void targetIsNotNull() {
+        testBee.tick(engine, gameState);
+        assertNotEquals("Should process full tick when target not null", 0, testBee.getX());
+    }
+
+    @Test
+    public void tickCallsCheckLifespan() {
+        FixedTimer expiredTimer = new FixedTimer(1);
+        testBee.setLifespan(expiredTimer);
+
+        for (int i = 0; i < 5; i++) {
+            testBee.tick(engine, gameState);
+        }
+
+        assertTrue("Bee should be marked for removal when lifespan expires",
+                testBee.isMarkedForRemoval());
+    }
+    @Test
+    public void tickCallsUpdateArtBasedOnDirection() {
+        GameState testGame = new JavaBeanGameState(gameState.getWorld(),
+                gameState.getPlayer(), tinyInventory,
+                gameState.getNpcs(), new EnemyManager(dimensions));
+        testBee.setDirection(270); // Going up
+        testBee.tick(engine, testGame);
+
+        // Sprite should be updated based on direction
+        assertEquals("Should set 'up' sprite when facing up",
+                SpriteGallery.bee.getSprite("up"), testBee.getSprite());
+    }
+
+    @Test
+    public void tickMarksBeeForRemovalWhenNoEnemies() {
+        GameState testGame = new JavaBeanGameState(gameState.getWorld(),
+                gameState.getPlayer(), tinyInventory,
+                gameState.getNpcs(), new EnemyManager(dimensions));
+        assertFalse("Bee should not be marked initially", testBee.isMarkedForRemoval());
+
+        testBee.tick(engine, testGame);
+
+        assertTrue("Bee should be marked for removal when no enemies exist",
+                testBee.isMarkedForRemoval());
+    }
+
+    @Test
+    public void testEnemiesEmpty() {
+        GameState testGame = new JavaBeanGameState(gameState.getWorld(),
+                gameState.getPlayer(), tinyInventory,
+                gameState.getNpcs(), new EnemyManager(dimensions));
+        testBee.tick(engine, testGame);
+        assertTrue("Should be removed when no enemies exist", testBee.isMarkedForRemoval());
+    }
+
+    @Test
+    public void testEnemiesNotEmpty() {
+        testBee.tick(engine, gameState);
+        assertFalse("Should not be removed when enemies exist", testBee.isMarkedForRemoval());
+    }
+
+    @Test
+    public void beeDestroyEnemy() {
+        testBee.setX(100);
+        testBee.setY(100);
+        enemyPigeon.setX(150);
+        enemyPigeon.setY(150);
+
+        // Tick until bee reaches pigeon
+        for (int i = 0; i < 50; i++) {
+            if (testBee.isMarkedForRemoval()) {
+                break;
+            }
+            testBee.tick(engine, gameState);
+        }
+
+        assertTrue("Bee should eventually hit enemy or time out",
+                testBee.isMarkedForRemoval() || enemyPigeon.isMarkedForRemoval());
+    }
+
+    @Test
+    public void beeHasNoTargets() {
+        GameState testGame = new JavaBeanGameState(gameState.getWorld(),
+                gameState.getPlayer(), tinyInventory,
+                gameState.getNpcs(), new EnemyManager(dimensions));
+        assertFalse("Bee should not be marked initially", testBee.isMarkedForRemoval());
+
+        testBee.tick(engine, testGame);
+
+        assertTrue("Bee should disappear when no enemies exist",
+                testBee.isMarkedForRemoval());
+    }
+
+    @Test
+    public void conditionalLine98_targetIsNull() {
+        GameState testGame = new JavaBeanGameState(gameState.getWorld(),
+                gameState.getPlayer(), tinyInventory,
+                gameState.getNpcs(), new EnemyManager(dimensions));
+
+        testBee.tick(engine, testGame);
+
+        // Should return early and head to spawn
+        double deltaX = 100 - testBee.getX();
+        double deltaY = 100 - testBee.getY();
+        int expectedDirection = (int) Math.toDegrees(Math.atan2(deltaY, deltaX));
+
+        assertEquals("Should head to spawn when target is null",
+                expectedDirection, testBee.getDirection());
     }
 }

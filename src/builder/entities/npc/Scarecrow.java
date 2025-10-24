@@ -35,6 +35,14 @@ public class Scarecrow extends Npc {
         this.setSpeed(0);
     }
 
+    /**
+     * Gets the default spawn interval for the Scarecrow
+     * @return - the default spawn interval
+     */
+    public int getDefaultSpawnInterval() {
+        return DEFAULT_SPAWN_INTERVAL;
+    }
+
     @Override
     public void tick(EngineState state) {
         timer.tick();

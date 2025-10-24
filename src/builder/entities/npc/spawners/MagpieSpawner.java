@@ -18,6 +18,14 @@ public class MagpieSpawner extends HelpSpawner {
     }
 
     /**
+     * Gets the default spawn interval for the Eagle Spawner
+     * @return - the default spawn interval
+     */
+    public int getDefaultSpawnInterval() {
+        return DEFAULT_SPAWN_INTERVAL;
+    }
+
+    /**
      * This is the constructor for the MagpieSpawner
      * @param x - the x coordinate of the spawner
      * @param y - the y coordinate of the spawner

@@ -36,6 +36,14 @@ public class BeeHive extends Npc {
     }
 
 
+    /**
+     * Gets the default spawn interval for the Eagle Spawner
+     * @return - the default spawn interval
+     */
+    public int getDefaultSpawnInterval() {
+        return DEFAULT_SPAWN_INTERVAL;
+    }
+
 
     @Override
     public void tick(EngineState state, GameState game) {

@@ -33,6 +33,14 @@ public class PigeonSpawner extends HelpSpawner {
         super(x, y, duration);
     }
 
+    /**
+     * Gets the default spawn interval for the Eagle Spawner
+     * @return - the default spawn interval
+     */
+    public int getDefaultSpawnInterval() {
+        return DEFAULT_SPAWN_INTERVAL;
+    }
+
     @Override
     public void tick(EngineState state, GameState game) {
         this.getTimer().tick();
