@@ -52,10 +52,10 @@ public class BeehiveTest {
 
     @Test
     public void checkConstructor() {
-        Scarecrow scarecrow = new Scarecrow(50, 50);
-        assertEquals(50, scarecrow.getX());
-        assertEquals(50, scarecrow.getY());
-        assertEquals(SpriteGallery.scarecrow.getSprite("default"), scarecrow.getSprite());
+        BeeHive beeHive = new BeeHive(50, 50);
+        assertEquals(50, beeHive.getX());
+        assertEquals(50, beeHive.getY());
+        assertEquals(SpriteGallery.hive.getSprite("default"), beeHive.getSprite());
     }
 
     @Test
@@ -75,4 +75,24 @@ public class BeehiveTest {
         BeeHive beeHive = new BeeHive(100, 100);
         assertEquals(SpawnerConstants.BEEHIVE_TIMER_INTERVAL, beeHive.getDefaultSpawnInterval());
     }
+
+    @Test
+    public void isNotClose() {
+        enemyPigeon.setX(400);
+        enemyPigeon.setY(400);
+        testBeeHive.checkAndSpawnBee(gameState.getEnemies().getEnemyBirds());
+        assertEquals(0, gameState.getNpcs().getNpcList().size());
+    }
+
+//    @Test
+//    public void isClose() {
+//        Pigeon pigeon = new Pigeon(100, 100, null);
+//        GameState testGameState = new JavaBeanGameState(gameState.getWorld(), player,
+//                tinyInventory, gameState.getNpcs(), gameState.getEnemies());
+//        testGameState.getEnemies().getEnemyBirds().add(pigeon);
+//
+//        testBeeHive.checkAndSpawnBee(testGameState.getEnemies().getEnemyBirds());
+//        testBeeHive.tick(engine, testGameState);
+//        assertEquals(1, testGameState.getNpcs().getNpcList().size());
+//    }
 }

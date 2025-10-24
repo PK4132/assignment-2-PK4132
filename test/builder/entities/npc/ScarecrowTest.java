@@ -2,7 +2,9 @@ package builder.entities.npc;
 
 import builder.GameState;
 import builder.JavaBeanGameState;
+import builder.entities.npc.enemies.Eagle;
 import builder.entities.npc.enemies.EnemyManager;
+import builder.entities.npc.enemies.Magpie;
 import builder.entities.npc.enemies.Pigeon;
 import builder.entities.npc.spawners.SpawnerConstants;
 import builder.inventory.TinyInventory;
@@ -21,7 +23,7 @@ import scenarios.mocks.MockEngineState;
 
 import java.io.IOException;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.*;
 
 public class ScarecrowTest {
     private Scarecrow testScarecrow;
@@ -73,5 +75,113 @@ public class ScarecrowTest {
     public void testDefaultSpawnInterval() {
         Scarecrow scarecrow = new Scarecrow(0, 0);
         assertEquals(SpawnerConstants.SCARECROW_TIMER_INTERVAL, scarecrow.getDefaultSpawnInterval());
+    }
+
+    @Test
+    public void testMagpieJustOutsideRadius() {
+        testScarecrow.setX(0);
+        testScarecrow.setY(0);
+        Magpie magpie = new Magpie(321, 0, player);
+        magpie.setAttacking(true);
+
+        gameState.getEnemies().getEnemyBirds().add(magpie);
+        testScarecrow.interact(engine, gameState);
+        assertEquals("Magpie should still be attacking", true, magpie.isAttacking());
+    }
+
+    @Test
+    public void testMagpieJustInsideRadius() {
+        testScarecrow.setX(0);
+        testScarecrow.setY(0);
+        Magpie magpie = new Magpie(319, 0, player);
+        magpie.setAttacking(true);
+
+        gameState.getEnemies().getEnemyBirds().add(magpie);
+
+        testScarecrow.interact(engine, gameState);
+
+        assertFalse("Magpie just inside radius should be scared", magpie.isAttacking());
+    }
+
+    @Test
+    public void testMagpieExactlyAtRadius() {
+        testScarecrow.setX(0);
+        testScarecrow.setY(0);
+
+        // Place magpie exactly at scare radius (320)
+        Magpie magpie = new Magpie(320, 0, player);
+        magpie.setAttacking(true);
+
+        gameState.getEnemies().getEnemyBirds().add(magpie);
+
+        testScarecrow.interact(engine, gameState);
+        assertEquals("Magpie exactly at radius should still be attacking",
+                true, magpie.isAttacking());
+    }
+
+    @Test
+    public void testInteractDoesNotAffectEagles() {
+        testScarecrow.setX(100);
+        testScarecrow.setY(100);
+        Eagle eagle = new Eagle(150, 100, player);
+        eagle.setAttacking(true);
+        gameState.getEnemies().getEnemyBirds().add(eagle);
+        testScarecrow.interact(engine, gameState);
+        assertEquals("Eagle should still be attacking", true, eagle.isAttacking());
+    }
+
+    @Test
+    public void interactOnlyScaresBirdsWithinRadius() {
+        testScarecrow.setX(0);
+        testScarecrow.setY(0);
+        Magpie closeMagpie = new Magpie(200, 0, player);
+        closeMagpie.setAttacking(true);
+        Magpie farMagpie = new Magpie(500, 0, player);
+        farMagpie.setAttacking(true);
+        gameState.getEnemies().getEnemyBirds().add(closeMagpie);
+        gameState.getEnemies().getEnemyBirds().add(farMagpie);
+        testScarecrow.interact(engine, gameState);
+        assertFalse("Close magpie should be scared", closeMagpie.isAttacking());
+        assertTrue("Far magpie should still be attacking", farMagpie.isAttacking());
+    }
+
+    @Test
+    public void testInteractScaresBothMagpiesAndPigeons() {
+        testScarecrow.setX(100);
+        testScarecrow.setY(100);
+        Magpie magpie = new Magpie(150, 100, player);
+        Pigeon pigeon = new Pigeon(100, 150, null);
+        magpie.setAttacking(true);
+        pigeon.setAttacking(true);
+        gameState.getEnemies().getEnemyBirds().add(magpie);
+        gameState.getEnemies().getEnemyBirds().add(pigeon);
+        testScarecrow.interact(engine, gameState);
+        assertFalse("Magpie should be scared", magpie.isAttacking());
+        assertFalse("Pigeon should be scared", pigeon.isAttacking());
+    }
+
+    @Test
+    public void tickCallsTimerTick() {
+        // Smoke test to ensure timer.tick() is called within tick()
+        // Checks that the tick method runs without error
+        testScarecrow.tick(engine);
+        testScarecrow.tick(engine);
+        testScarecrow.tick(engine);
+    }
+
+    @Test
+    public void testScarecrowStaysStill() {
+        testScarecrow.setX(100);
+        testScarecrow.setY(100);
+        testScarecrow.setSpeed(0);
+        int startX = testScarecrow.getX();
+        testScarecrow.tick(engine);
+        assertEquals("Scarecrow should not move (speed is 0)", startX, testScarecrow.getX());
+    }
+
+    @Test
+    public void interactCallsSuperInteract() {
+        //Smoke test to ensure super.interact is called without error
+        testScarecrow.interact(engine, gameState);
     }
 }

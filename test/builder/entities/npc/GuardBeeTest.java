@@ -64,6 +64,7 @@ public class GuardBeeTest {
         assertEquals(50, bee.getX());
         assertEquals(50, bee.getY());
         assertEquals(bee.getTrackedTarget(), enemyPigeon);
+        assertEquals(bee.getSprite(), SpriteGallery.bee.getSprite("default"));
     }
 
     @Test
