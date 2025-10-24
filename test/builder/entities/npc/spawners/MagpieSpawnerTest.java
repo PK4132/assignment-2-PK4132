@@ -13,7 +13,11 @@ import builder.world.WorldBuilder;
 import engine.renderer.Dimensions;
 import engine.renderer.TileGrid;
 import org.junit.Before;
+import org.junit.Test;
 import scenarios.mocks.MockEngineState;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
 
 public class MagpieSpawnerTest {
     private static final Dimensions dimensions = new TileGrid(10, 800);
@@ -38,5 +42,27 @@ public class MagpieSpawnerTest {
         gameState = new JavaBeanGameState(world, player, inventory, npcManager, enemyManager);
     }
 
+    @Test
+    public void checkConstructor() {
+        MagpieSpawner spawner = new MagpieSpawner(150, 250);
+        assertEquals(150, spawner.getX());
+        assertEquals(250, spawner.getY());
+        assertEquals(spawner.getDefaultSpawnInterval(), SpawnerConstants.MAGPIE_TIMER_INTERVAL);
+    }
 
+    @Test
+    public void timerNotNullAndDistanceIsZeroForSameCoordinates() {
+        assertNotNull("Timer should not be null", spawner.getTimer());
+
+        assertEquals("Distance from spawner to its own coordinates should be 0",
+                0, spawner.distanceFrom(spawner));
+    }
+
+    @Test
+    public void spawnAddsEnemyBird() {
+        assertEquals(0, gameState.getEnemies().getEnemyBirds().size());
+        // call protected spawn directly to make the test deterministic
+        spawner.spawn(gameState);
+        assertEquals(2, gameState.getEnemies().getEnemyBirds().size());
+    }
 }
