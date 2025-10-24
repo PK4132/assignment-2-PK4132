@@ -51,12 +51,21 @@ public class Pigeon extends Enemy implements Expirable {
                 tile.getStackedEntities().stream().anyMatch(Cabbage.class::isInstance));
     }
 
+    /**
+     * This method goes through all the tiles in the list and finds the closest one.
+     * @param tiles - the list of tiles to go through
+     * @return the closest tile.
+     */
     private Tile findClosestTile(List<Tile> tiles) {
         return (tiles.stream()
                 .min(Comparator.comparingInt(this::distanceFrom))
                 .orElse(tiles.getFirst()));
     }
 
+    /**
+     * This marks the cabbage for removal on the designated Tile
+     * @param tile - the Tile that the supposed cabbage should be on
+     */
     private void removeCabbageOnTile(Tile tile) {
         tile.getStackedEntities().stream()
                 .filter(Cabbage.class::isInstance)

@@ -114,6 +114,7 @@ public class EnemyManager implements Tickable, Interactable, RenderableGroup {
         for (Spawner spawner : this.spawners) {
             spawner.tick(state, game);
         }
+        // Tick each enemy bird
         for (Enemy bird : enemyBirds) {
             if (bird instanceof Magpie temp) {
                 temp.tick(state, game);

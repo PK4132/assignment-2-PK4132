@@ -15,7 +15,7 @@ import java.util.function.Function;
  * creation methods.
  */
 public class SpawnerFactory {
-
+    //Creates a map to associate spawner types with their creation functions
     private final Map<String, Function<SpawnerDetails, Spawner>> spawnerCreators;
 
     /**

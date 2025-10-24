@@ -137,16 +137,22 @@ public class JavaBeanFarm implements Game {
      */
     public JavaBeanFarm(Dimensions dimensions, Reader mapReader, Reader detailReader)
             throws IOException, WorldLoadException {
-
+        //Extracts player details
         final String detailsContent = readAllReader(detailReader);
         final PlayerDetails playerDetails = OverlayBuilder.getPlayerDetailsFromFile(detailsContent);
+
         this.playerManager = new PlayerManager(playerDetails.getX(), playerDetails.getY());
         this.npcs = new NpcManager();
         this.enemies = new EnemyManager(dimensions);
+
+        //Extracts spawners and loads them into EnemyManager
         SpawnerFactory spawnerFactory = new SpawnerFactory();
         spawnerFactory.loadSpawners(detailsContent, this.enemies);
+
         String worldContent = readAllReader(mapReader);
         this.world = WorldBuilder.fromTiles(WorldBuilder.fromString(dimensions, worldContent));
+
+        //Use helper methods to initialise cabbages and inventory
         initialiseCabbages(detailsContent, dimensions, playerDetails);
         initialiseInventory(playerDetails, dimensions);
     }

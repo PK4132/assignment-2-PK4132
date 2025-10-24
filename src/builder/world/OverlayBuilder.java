@@ -116,10 +116,14 @@ public class OverlayBuilder {
     public static PlayerDetails extractPlayerDetailsFromLine(String line) {
         String[] chunks = line.split(" ");
         assert chunks.length == 4; // should always be 3 chunks in a correctly shaped line.
+
+        //Call upon the private helper method
         final int x = extractIntFromChunk(chunks, 0);
         final int y = extractIntFromChunk(chunks, 1);
         final int coins = extractIntFromChunk(chunks, 2);
         final int food = extractIntFromChunk(chunks, 3);
+
+        //Anonymous class implementation of PlayerDetails is used
         return new PlayerDetails() {
             @Override
             public int getStartingFood() {

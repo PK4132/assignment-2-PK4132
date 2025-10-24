@@ -25,8 +25,8 @@ public class Magpie extends Enemy implements Expirable {
 
     private RepeatingTimer directionalUpdateTimer = new RepeatingTimer(30);
 
-    private final int spawnX;
-    private final int spawnY;
+//    private final int spawnX;
+//    private final int spawnY;
 
     /**
      * This is the constructor for the Magpie
@@ -36,8 +36,10 @@ public class Magpie extends Enemy implements Expirable {
      */
     public Magpie(int positionX, int positionY, HasPosition trackedTarget) {
         super(positionX, positionY);
-        this.spawnX = positionX;
-        this.spawnY = positionY;
+        setInitialSpawnX(positionX);
+        setInitialSpawnY(positionY);
+//        this.spawnX = positionX;
+//        this.spawnY = positionY;
         this.setTrackedTarget(trackedTarget);
         this.setSprite(art.getSprite("down"));
         this.setAttacking(true);
@@ -84,7 +86,7 @@ public class Magpie extends Enemy implements Expirable {
             }
 
         } else {
-            returnToSpawn(engine, this.spawnX, this.spawnY, art);
+            returnToSpawn(engine, this.getSpawnX(), this.getSpawnY(), art);
         }
         this.move();
         this.directionalUpdateTimer.tick();
