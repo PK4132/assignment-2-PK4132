@@ -13,6 +13,7 @@ import builder.world.WorldLoadException;
 import engine.EngineState;
 import engine.renderer.Dimensions;
 import engine.renderer.TileGrid;
+import engine.timing.FixedTimer;
 import org.junit.Before;
 import org.junit.Test;
 import scenarios.analysers.AnalyserManager;
@@ -20,7 +21,7 @@ import scenarios.mocks.MockEngineState;
 
 import java.io.IOException;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.*;
 
 public class EagleTest {
     private Eagle testEagle;
@@ -73,8 +74,96 @@ public class EagleTest {
     }
 
     @Test
-    public void test() {
-
+    public void testSetDirection() {
+        if (testEagle.isAttacking()) {
+            double deltaX = PLAYER_X - testEagle.getX();
+            double deltaY = PLAYER_Y - testEagle.getY();
+            testEagle.changeDirection(PLAYER_X, PLAYER_Y);
+            assertEquals(this.testEagle.getDirection(),
+                    (int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
+        }
     }
 
+    @Test
+    public void testGetCoins() {
+        assertEquals("Initial coins should be 10", 10, tinyInventory.getCoins());
+    }
+
+    @Test
+    public void testGetFood() {
+        assertEquals("Initial food should be 10", 10, tinyInventory.getFood());
+    }
+
+    @Test
+    public void testAttack() {
+        int initialFood = tinyInventory.getFood();
+        testEagle.setX(PLAYER_X);
+        testEagle.setY(PLAYER_Y);
+
+        for (int i = 0; i < 5; i++) {
+            testEagle.tick(engineState, gameState);
+            if (!testEagle.isAttacking()) {
+                break;
+            }
+        }
+        testEagle.attack(testEagle.getTrackedTarget(), SpriteGallery.eagle);
+
+        assertEquals("Eagle should have 3 food", 3, testEagle.getFood());
+        assertEquals("Food should decrease by 3 after attack",
+                initialFood - 3, tinyInventory.getFood());
+    }
+
+    @Test
+    public void setLifeSpan() {
+        FixedTimer newTimer = new FixedTimer(5000);
+        testEagle.setLifespan(newTimer);
+        assertEquals("Lifespan should be updated", newTimer, testEagle.getLifespan());
+    }
+
+    @Test
+    public void magpieMovesToPlayer() {
+
+        int initialX = testEagle.getX();
+        int initialY = testEagle.getY();
+
+        // Tick to allow pigeon to find and move toward cabbage
+        for (int i = 0; i < 10; i++) {
+            testEagle.tick(engineState, gameState);
+            if (!testEagle.isAttacking()) {
+                break;
+            }
+        }
+
+        int finalX = testEagle.getX();
+        int finalY = testEagle.getY();
+
+        // Calculate distances to cabbage
+        double initialDistance = Math.sqrt(Math.pow(200 - initialX, 2) + Math.pow(200 - initialY, 2));
+        double finalDistance = Math.sqrt(Math.pow(200 - finalX, 2) + Math.pow(200 - finalY, 2));
+
+        assertTrue("Eagle should move closer to player", finalDistance < initialDistance);
+    }
+
+    @Test
+    public void setNewSpeed() {
+        testEagle.setSpeed(2.5);
+        assertEquals(2.5, testEagle.getSpeed(), 0.01);
+        testEagle.setSpeed(0);
+        assertEquals(0, testEagle.getSpeed(), 1);
+        testEagle.setSpeed(-1.2);
+        assertEquals(-1.2, testEagle.getSpeed(), 0.001);
+    }
+
+    @Test
+    public void setAttackingStatus() {
+        testEagle.setAttacking(false);
+        assertEquals(false, testEagle.isAttacking());
+        testEagle.setAttacking(true);
+        assertEquals(true, testEagle.isAttacking());
+    }
+
+    @Test
+    public void testLifeSpanNotNull() {
+        assertNotNull("Lifespan should not be null", testEagle.getLifespan());
+    }
 }

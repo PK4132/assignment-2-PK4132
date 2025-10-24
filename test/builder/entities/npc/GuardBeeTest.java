@@ -1,9 +1,18 @@
 package builder.entities.npc;
 
+import builder.GameState;
 import builder.JavaBeanFarm;
+import builder.JavaBeanGameState;
+import builder.entities.npc.enemies.EnemyManager;
 import builder.entities.npc.enemies.Pigeon;
+import builder.inventory.TinyInventory;
+import builder.player.ChickenFarmer;
+import builder.player.Player;
+import builder.world.BeanWorld;
+import builder.world.WorldBuilder;
 import builder.world.WorldLoadException;
 import engine.Engine;
+import engine.EngineState;
 import engine.game.Game;
 import engine.renderer.Dimensions;
 import engine.renderer.TileGrid;
@@ -22,15 +31,15 @@ import static org.junit.Assert.*;
 
 public class GuardBeeTest {
     private GuardBee testBee;
+    private Player player;
     private Pigeon enemyPigeon;
+    private EngineState engine;
+    private GameState gameState;
+    private TinyInventory tinyInventory;
     private static final int PLAYER_X = 380;
     private static final int PLAYER_Y = 420;
     private static final int SIZE = 800;
     private static final int TILES_PER_ROW = 10;
-    private static final int TICKS = 630;
-    private Game game;
-    private Engine engine;
-    private ScenarioDetails details;
     private static final Dimensions dimensions = new TileGrid(TILES_PER_ROW, SIZE);
     private AnalyserManager data;
 
@@ -38,28 +47,14 @@ public class GuardBeeTest {
     public void setUp() throws IOException, WorldLoadException {
         enemyPigeon = new Pigeon(200, 200, null);
         testBee = new GuardBee(0, 0, enemyPigeon);
-        this.details = new ScenarioDetails(PLAYER_X, PLAYER_Y, 9, 2);
-        details.addEntity(enemyPigeon);
-        details.addEntity(testBee);
-        this.game =
-                new JavaBeanFarm(
-                        dimensions,
-                        new FileReader("resources/testmaps/beeTest.map"),
-                        details.toReader());
+        engine = new MockEngineState(dimensions);
+        player = new ChickenFarmer(PLAYER_X, PLAYER_Y);
+        BeanWorld world = WorldBuilder.empty();
+        tinyInventory = new TinyInventory(5, 10, 10);
+        NpcManager npcManager = new NpcManager();
+        EnemyManager enemyManager = new EnemyManager(dimensions);
+        gameState = new JavaBeanGameState(world, player, tinyInventory, npcManager, enemyManager);
 
-        data = new AnalyserManager();
-        final MockCore core = new MockCore(data);
-        this.engine = new Engine(game, dimensions, core);
-        MockEngineState state = new MockEngineState(dimensions);
-        for (int i = 0; i < TICKS; i += 1) {
-            state = state.withFrame(i);
-            if (i == 40) { // flip to hive placer
-                state = state.press('4').leftClick();
-            }
-
-            core.setState(state);
-            engine.tick();
-        }
     }
 
     @Test
@@ -117,7 +112,7 @@ public class GuardBeeTest {
 
         // Tick to allow pigeon to find and move toward cabbage
         for (int i = 0; i < 50; i++) {
-            testBee.tick(engine.state());
+            testBee.tick(engine, gameState);
         }
 
         int finalX = testBee.getX();

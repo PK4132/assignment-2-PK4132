@@ -45,7 +45,13 @@ public class Eagle extends Enemy implements Expirable {
         changeDirection(trackedTarget.getX(), trackedTarget.getY());
     }
 
-
+    /**
+     * Accessor method for the integer amount of food.
+     * @return the amount of food
+     */
+    public int getFood() {
+        return food;
+    }
 
     @Override
     public FixedTimer getLifespan() {

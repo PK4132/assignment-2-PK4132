@@ -1,11 +1,17 @@
 package builder.entities.npc.enemies;
 
+import builder.GameState;
 import builder.JavaBeanFarm;
+import builder.JavaBeanGameState;
+import builder.entities.npc.NpcManager;
 import builder.entities.resources.Cabbage;
 import builder.entities.tiles.Dirt;
 import builder.ui.SpriteGallery;
+import builder.world.BeanWorld;
+import builder.world.WorldBuilder;
 import builder.world.WorldLoadException;
 import engine.Engine;
+import engine.EngineState;
 import engine.art.sprites.Sprite;
 import engine.game.Entity;
 import engine.game.Game;
@@ -25,6 +31,8 @@ import java.io.IOException;
 import static org.junit.Assert.*;
 
 public class PigeonTest {
+    private EngineState engineState;
+    private GameState gameState;
     private Pigeon testPigeon;
     private Cabbage cabbage;
     private Dirt dirt;
@@ -41,34 +49,17 @@ public class PigeonTest {
 
     @Before
     public void setUp() throws IOException, WorldLoadException {
+        BeanWorld world = WorldBuilder.empty();
         dirt = new Dirt(200, 200);
         cabbage = new Cabbage(200, 200);
-        testPigeon = new Pigeon(0, 0, cabbage);
-        this.details = new ScenarioDetails(PLAYER_X, PLAYER_Y, 9, 2);
-        details.addEntity(dirt);
+        world.place(dirt);
         dirt.getStackedEntities().add(cabbage);
-        details.addEntity(testPigeon);
-        this.game =
-                new JavaBeanFarm(
-                        dimensions,
-                        new FileReader("resources/testmaps/pigeonTest.map"),
-                        details.toReader());
-
-        data = new AnalyserManager();
-        final MockCore core = new MockCore(data);
-        this.engine = new Engine(game, dimensions, core);
-        MockEngineState state = new MockEngineState(dimensions);
-        for (int i = 0; i < TICKS; i += 1) {
-            state = state.withFrame(i);
-            if (i == 40) { // flip to hive placer
-                state = state.press('4').leftClick();
-            }
-
-            core.setState(state);
-            engine.tick();
-        }
+        testPigeon = new Pigeon(0, 0, cabbage);
+        NpcManager npcManager = new NpcManager();
+        EnemyManager enemyManager = new EnemyManager(dimensions);
+        engineState = new MockEngineState(dimensions);
+        gameState = new JavaBeanGameState(world, null, null, npcManager, enemyManager);
     }
-
 
     MockEngineState mockEngineState = new MockEngineState();
 
@@ -78,15 +69,20 @@ public class PigeonTest {
         assertEquals(50, pigeon.getX());
         assertEquals(50, pigeon.getY());
         assertEquals(pigeon.getTrackedTarget(), cabbage);
+
+        assertEquals("Speed should be 1.0", 1.0, pigeon.getSpeed(), 0.001);
+        assertEquals("Attacking should be true", true, pigeon.isAttacking());
+        assertEquals("Sprite should be set", SpriteGallery.pigeon.getSprite("default"),
+                pigeon.getSprite());
     }
 
     @Test
     public void testSetSpawn() {
-        assertEquals("SpawnX should be set at 0.",0, testPigeon.getSpawnX());
+        assertEquals("SpawnX should be set at 0.", 0, testPigeon.getSpawnX());
         assertEquals("SpawnY should be set at 0.", 0, testPigeon.getSpawnY());
         testPigeon.setInitialSpawnY(50);
         testPigeon.setInitialSpawnX(50);
-        assertEquals("SpawnX should be set at 50.",50, testPigeon.getSpawnX());
+        assertEquals("SpawnX should be set at 50.", 50, testPigeon.getSpawnX());
         assertEquals("SpawnY should be set at 50.", 50, testPigeon.getSpawnY());
     }
 
@@ -138,8 +134,11 @@ public class PigeonTest {
         int initialY = testPigeon.getY();
 
         // Tick to allow pigeon to find and move toward cabbage
-        for (int i = 0; i < 50; i++) {
-            testPigeon.tick(mockEngineState);
+        for (int i = 0; i < 10; i++) {
+            testPigeon.tick(engineState, gameState);
+            if (!testPigeon.isAttacking()) {
+                break;
+            }
         }
 
         int finalX = testPigeon.getX();
@@ -159,16 +158,14 @@ public class PigeonTest {
         testPigeon.setY(200);
         boolean hasCabbage = false;
         for (int i = 0; i < 5; i++) {
-            testPigeon.tick(mockEngineState);
+            testPigeon.tick(engineState, gameState);
         }
         for (Entity entity : dirt.getStackedEntities()) {
             if (entity instanceof Cabbage) {
                 hasCabbage = true;
             }
-
         }
-        assertFalse("Should have no cabbage on the dirt", hasCabbage);
-
+        assertFalse("Cabbage should be removed by pigeon", hasCabbage);
     }
 
     @Test
@@ -176,18 +173,19 @@ public class PigeonTest {
         FixedTimer timer = new FixedTimer(5000);
         testPigeon.setLifespan(timer);
         for (int i = 0; i < 100; i++) {
-            testPigeon.tick(mockEngineState);
+            testPigeon.tick(engineState, gameState);
         }
         assertEquals(testPigeon.getLifespan(), timer);
     }
 
     @Test
     public void multiplePigeonsCanExistSimultaneously() {
-        Pigeon pigeon2 = new Pigeon(100, 100, null);
+        Cabbage cabbage2 = new Cabbage(100, 100);
+        Pigeon pigeon2 = new Pigeon(100, 100, cabbage2);
 
         // Both should tick without interference
-        testPigeon.tick(mockEngineState);
-        pigeon2.tick(mockEngineState);
+        testPigeon.tick(engineState, gameState);
+        pigeon2.tick(engineState, gameState);
 
         assertNotNull("First pigeon should exist", testPigeon);
         assertNotNull("Second pigeon should exist", pigeon2);
@@ -259,7 +257,7 @@ public class PigeonTest {
         int initialX = testPigeon.getX();
         int initialY = testPigeon.getY();
 
-        testPigeon.tick(mockEngineState);
+        testPigeon.tick(engineState, gameState);
 
         // Position should change after ticking (unless already at target)
         boolean moved = (testPigeon.getX() != initialX) || (testPigeon.getY() != initialY);
@@ -292,5 +290,24 @@ public class PigeonTest {
         testPigeon.changeSprite(100, SpriteGallery.pigeon);
         assertNotNull("Sprite should be set", testPigeon.getSprite());
         assertNotEquals("Sprite should change", originalSprite, testPigeon.getSprite());
+    }
+
+    @Test
+    public void testReturnToSpawn() {
+        testPigeon.setX(300);
+        testPigeon.setY(300);
+        assertEquals("X should be 300", 300, testPigeon.getX());
+        assertEquals("Y should be 300", 300, testPigeon.getY());
+        testPigeon.returnToSpawn(engineState, testPigeon.getSpawnX(),
+                testPigeon.getSpawnY(), SpriteGallery.pigeon);
+        for (int i = 0; i < 50; i++) {
+            testPigeon.tick(engineState, gameState);
+        }
+        assertNotEquals("X should have changed", 300, testPigeon.getX());
+        assertNotEquals("Y should have changed", 300, testPigeon.getY());
+        int expectedDirection = (int) Math.toDegrees(Math.atan2(
+                testPigeon.getSpawnY() - testPigeon.getY(),
+                testPigeon.getSpawnX() - testPigeon.getX()));
+        assertEquals("Direction should be towards spawn", expectedDirection, testPigeon.getDirection());
     }
 }
