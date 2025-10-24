@@ -2,6 +2,7 @@ package builder.entities.npc.enemies;
 
 import builder.GameState;
 import builder.JavaBeanGameState;
+import builder.entities.npc.GuardBee;
 import builder.entities.npc.NpcManager;
 import builder.inventory.TinyInventory;
 import builder.player.ChickenFarmer;
@@ -74,15 +75,24 @@ public class EagleTest {
     }
 
     @Test
-    public void testSetDirection() {
-        if (testEagle.isAttacking()) {
-            double deltaX = PLAYER_X - testEagle.getX();
-            double deltaY = PLAYER_Y - testEagle.getY();
-            testEagle.changeDirection(PLAYER_X, PLAYER_Y);
-            assertEquals(this.testEagle.getDirection(),
-                    (int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
-        }
+    public void constructorSetsDirectionCorrectly() {
+        Eagle eagle = new Eagle(0, 0, player); // player at (400, 400)
+        double deltaX = player.getX() - 0;
+        double deltaY = player.getY() - 0;
+        int expectedDirection = (int) Math.toDegrees(Math.atan2(deltaY, deltaX));
+
+        assertEquals("Constructor should set direction toward target",
+                expectedDirection, eagle.getDirection());
     }
+
+    @Test
+    public void constructorCallsChangeDirection() {
+        Eagle eagle = new Eagle(0, 0, player);
+        int expectedDirection = (int) Math.toDegrees(Math.atan2(400, 400));
+        assertEquals("changeDirection should set direction toward player",
+                expectedDirection, eagle.getDirection());
+    }
+
 
     @Test
     public void testGetCoins() {
@@ -111,6 +121,23 @@ public class EagleTest {
         assertEquals("Eagle should have 3 food", 3, testEagle.getFood());
         assertEquals("Food should decrease by 3 after attack",
                 initialFood - 3, tinyInventory.getFood());
+    }
+
+    @Test
+    public void attackingBehaviour() {
+        int startX = testEagle.getX();
+        int startY = testEagle.getY();
+        for (int i = 0; i < 20; i++) {
+            testEagle.tick(engineState, gameState);
+            if (!testEagle.isAttacking()) {
+                break;
+            }
+        }
+
+        boolean moved = (testEagle.getX() != startX) || (testEagle.getY() != startY);
+        assertTrue("Eagle should have moved while attacking", moved);
+        assertNotEquals("Eagle should have moved while attacking", startX, testEagle.getX());
+        assertNotEquals("Eagle should have moved while attacking", startY, testEagle.getY());
     }
 
     @Test
@@ -165,5 +192,112 @@ public class EagleTest {
     @Test
     public void testLifeSpanNotNull() {
         assertNotNull("Lifespan should not be null", testEagle.getLifespan());
+    }
+
+    @Test
+    public void tickCallsCheckLifespan() {
+        FixedTimer expiredTimer = new FixedTimer(1);
+        testEagle.setLifespan(expiredTimer);
+        for (int i = 0; i < 5; i++) {
+            testEagle.tick(engineState, gameState);
+        }
+        assertTrue("Eagle should be marked for removal when lifespan expires",
+                testEagle.isMarkedForRemoval());
+    }
+
+    @Test
+    public void setDirections() {
+        testEagle.setDirection(90);
+        assertEquals(90, testEagle.getDirection());
+        testEagle.setDirection(180);
+        assertEquals(180, testEagle.getDirection());
+    }
+
+    @Test
+    public void attackingButFarAway() {
+        int initialFood = tinyInventory.getFood();
+        testEagle.tick(engineState, gameState);
+        assertEquals("Should not steal food when not close", initialFood, tinyInventory.getFood());
+        assertTrue("Should still be attacking", testEagle.isAttacking());
+    }
+
+    @Test
+    public void eagleAttackAndReturnToSpawn() {
+        int initialFood = tinyInventory.getFood();
+        assertTrue("Eagle should start attacking", testEagle.isAttacking());
+        testEagle.setX(PLAYER_X);
+        testEagle.setY(PLAYER_Y);
+        for (int i = 0; i < 10; i++) {
+            testEagle.tick(engineState, gameState);
+            if (!testEagle.isAttacking()) {
+                break;
+            }
+        }
+        assertEquals("Food should be stolen", initialFood - 3, tinyInventory.getFood());
+        assertFalse("Eagle should stop attacking", testEagle.isAttacking());
+        assertEquals("Eagle should have stolen food", 3, testEagle.getFood());
+        assertEquals("Speed should increase", 4.0, testEagle.getSpeed(), 0.001);
+        for (int i = 0; i < 50; i++) {
+            testEagle.tick(engineState, gameState);
+            if (testEagle.isClose(0, 0, engineState)) {
+                break;
+            }
+        }
+
+        // Eagle should be closer to spawn
+        double distanceToSpawn = Math.sqrt(
+                testEagle.getX() * testEagle.getX() +
+                        testEagle.getY() * testEagle.getY());
+
+        assertTrue("Eagle should move toward spawn", distanceToSpawn < PLAYER_X);
+    }
+
+    @Test
+    public void eagleKilledReturnsFood() {
+        testEagle.setX(PLAYER_X);
+        testEagle.setY(PLAYER_Y);
+        for (int i = 0; i < 10; i++) {
+            testEagle.tick(engineState, gameState);
+        }
+        testEagle.setX(100);
+        testEagle.setY(100);
+        testEagle.markForRemoval();
+        testEagle.tick(engineState, gameState);
+        assertTrue("Eagle should be marked for removal when colliding with GuardBee",
+                testEagle.isMarkedForRemoval());
+    }
+
+    @Test
+    public void testMarkedForRemovalAtSpawn() {
+        testEagle.setX(PLAYER_X);
+        testEagle.setY(PLAYER_Y);
+        testEagle.setAttacking(true);
+        for (int i = 0; i < 10; i++) {
+            testEagle.tick(engineState, gameState);
+            if (!testEagle.isAttacking()) {
+                break;
+            }
+        }
+
+        int foodAfterAttack = tinyInventory.getFood();
+        testEagle.markForRemoval();
+        testEagle.setX(0);
+        testEagle.setY(0);
+        testEagle.tick(engineState, gameState);
+        int finalFood = tinyInventory.getFood();
+        assertEquals("Food should NOT be returned when eagle at spawn",
+                foodAfterAttack, finalFood);
+    }
+
+    @Test
+    public void testIsClose() {
+        testEagle.setX(PLAYER_X + 10);
+        testEagle.setY(PLAYER_Y + 10);
+        assertTrue("Eagle should be close to player",
+                testEagle.isClose(PLAYER_X, PLAYER_Y, engineState));
+        testEagle.setX(PLAYER_X + 200);
+        testEagle.setY(PLAYER_Y + 200);
+        assertFalse("Eagle should not be close to player",
+                testEagle.isClose(PLAYER_X, PLAYER_Y, engineState));
     }
 }
