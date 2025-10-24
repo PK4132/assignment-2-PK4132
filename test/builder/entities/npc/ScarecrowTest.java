@@ -161,6 +161,21 @@ public class ScarecrowTest {
     }
 
     @Test
+    public void testInteractOutsideRadius() {
+        testScarecrow.setX(100);
+        testScarecrow.setY(100);
+        Magpie magpie = new Magpie(550, 500, player);
+        Pigeon pigeon = new Pigeon(500, 550, null);
+        magpie.setAttacking(true);
+        pigeon.setAttacking(true);
+        gameState.getEnemies().getEnemyBirds().add(magpie);
+        gameState.getEnemies().getEnemyBirds().add(pigeon);
+        testScarecrow.interact(engine, gameState);
+        assertTrue("Magpie should still be attacking", magpie.isAttacking());
+        assertTrue("Pigeon should still be attacking", pigeon.isAttacking());
+    }
+
+    @Test
     public void tickCallsTimerTick() {
         // Smoke test to ensure timer.tick() is called within tick()
         // Checks that the tick method runs without error
