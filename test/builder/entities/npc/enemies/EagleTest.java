@@ -300,4 +300,46 @@ public class EagleTest {
         assertFalse("Eagle should not be close to player",
                 testEagle.isClose(PLAYER_X, PLAYER_Y, engineState));
     }
+
+    @Test
+    public void tickDoesNotReturnFoodWhenNotMarkedForRemoval() {
+        testEagle.setX(PLAYER_X);
+        testEagle.setY(PLAYER_Y);
+        testEagle.setAttacking(true);
+        testEagle.tick(engineState, gameState);
+
+        int foodAfterSteal = tinyInventory.getFood();
+        assertEquals("Food should be stolen", 10 - 3, foodAfterSteal);
+
+        testEagle.setX(200);
+        testEagle.setY(200);
+        testEagle.tick(engineState, gameState);
+
+        int finalFood = tinyInventory.getFood();
+        assertEquals("Should NOT return food when not marked for removal",
+                foodAfterSteal, finalFood);
+    }
+
+    @Test
+    public void tickDoesNotReturnFoodWhenMarkedButAtSpawn() {
+        testEagle.setX(PLAYER_X);
+        testEagle.setY(PLAYER_Y);
+        testEagle.setAttacking(true);
+        testEagle.tick(engineState, gameState);
+
+        int foodAfterSteal = tinyInventory.getFood();
+        assertEquals("Food should be stolen", 10 - 3, foodAfterSteal);
+
+        testEagle.markForRemoval();
+        testEagle.setX(0);
+        testEagle.setY(0);
+
+        testEagle.tick(engineState, gameState);
+
+        int finalFood = tinyInventory.getFood();
+        assertEquals("Should NOT return food when at spawn (eagle made it home)",
+                foodAfterSteal, finalFood);
+    }
+
+
 }

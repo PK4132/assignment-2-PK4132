@@ -127,6 +127,21 @@ public class MagpieTest {
     }
 
     @Test
+    public void testAttackWhenPlayerHasNoCoins() {
+        tinyInventory.addCoins(-10);
+        for (int i = 0; i < 5; i++) {
+            testMagpie.tick(engineState, gameState);
+            if (!testMagpie.isAttacking()) {
+                break;
+            }
+        }
+        assertEquals("Magpie should have 0 coins when player has none",
+                0, testMagpie.getCoins());
+        assertEquals("Player coins should remain 0",
+                0, tinyInventory.getCoins());
+    }
+
+    @Test
     public void attackingBehaviour() {
         int startX = testMagpie.getX();
         int startY = testMagpie.getY();
