@@ -105,6 +105,7 @@ public class EnemyManager implements Tickable, Interactable, RenderableGroup {
      */
     public Eagle mkE(Player player) {
         final Eagle eagle = new Eagle(this.spawnX, this.spawnY, player);
+        this.enemyBirds.add(eagle);
         return eagle;
     }
 

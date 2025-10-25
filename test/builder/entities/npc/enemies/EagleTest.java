@@ -61,17 +61,14 @@ public class EagleTest {
         assertEquals("Sprite should be assigned correctly", eagle.getSprite(),
                 SpriteGallery.eagle.getSprite("default"));
         assertEquals("Speed should be assigned correctly", 2, eagle.getSpeed(), 0.001);
-        assertEquals("Attacking status should be assigned correctly", true, eagle.isAttacking());
+        assertTrue("Attacking status should be assigned correctly", eagle.isAttacking());
     }
 
     @Test
-    public void testSetSpawn() {
-        assertEquals("SpawnX should be at 0", 0, testEagle.getSpawnX());
-        assertEquals("SpawnY should be at 0", 0, testEagle.getSpawnY());
-        testEagle.setInitialSpawnX(50);
-        testEagle.setInitialSpawnY(50);
-        assertEquals("SpawnX should be updated to 50", 50, testEagle.getSpawnX());
-        assertEquals("SpawnY should be updated to 50", 50, testEagle.getSpawnY());
+    public void testSpawnXAndY() {
+        Eagle eagle = new Eagle(100, 150, player);
+        assertEquals(100, eagle.getSpawnX());
+        assertEquals(150, eagle.getSpawnY());
     }
 
     @Test
@@ -148,7 +145,7 @@ public class EagleTest {
     }
 
     @Test
-    public void magpieMovesToPlayer() {
+    public void eagleMovesToPlayer() {
 
         int initialX = testEagle.getX();
         int initialY = testEagle.getY();

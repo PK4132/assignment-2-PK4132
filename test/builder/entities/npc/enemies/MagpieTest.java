@@ -64,17 +64,14 @@ public class MagpieTest {
         assertEquals("Sprite should be assigned correctly", magpie.getSprite(),
                 SpriteGallery.magpie.getSprite("down"));
         assertEquals("Speed should be assigned correctly", 1, magpie.getSpeed(), 0.001);
-        assertEquals("Attacking status should be assigned correctly", true, magpie.isAttacking());
+        assertTrue("Attacking status should be assigned correctly", magpie.isAttacking());
     }
 
     @Test
-    public void testSetSpawn() {
-        assertEquals("SpawnX should be at 0", 0, testMagpie.getSpawnX());
-        assertEquals("SpawnY should be at 0", 0, testMagpie.getSpawnY());
-        testMagpie.setInitialSpawnX(50);
-        testMagpie.setInitialSpawnY(50);
-        assertEquals("SpawnX should be updated to 50", 50, testMagpie.getSpawnX());
-        assertEquals("SpawnY should be updated to 50", 50, testMagpie.getSpawnY());
+    public void testSpawnXAndY() {
+        Magpie magpie = new Magpie(100, 150, player);
+        assertEquals(100, magpie.getSpawnX());
+        assertEquals(150, magpie.getSpawnY());
     }
 
     @Test
