@@ -13,74 +13,67 @@ public class WorldBuilderTest {
     private static final int SIZE = 800;
     private static final int TILE_SIZE = 25;
     private static final int TILES_PER_ROW = 32;
-    private Dimensions dimensions = new TileGrid(TILE_SIZE, SIZE);
+    private Dimensions dimensions = new TileGrid(TILES_PER_ROW, SIZE);
 
 
-    @Test
-    public void WrongNumberOfTiles() {
+    @Test (expected = WorldLoadException.class)
+    public void WrongNumberOfTiles() throws WorldLoadException {
         StringBuilder invalidWorld = new StringBuilder();
-        for (int i = 0; i < TILES_PER_ROW - 1; i++) {
+        for (int i = 0; i < TILES_PER_ROW - 10; i++) {
             for (int j = 0; j < TILES_PER_ROW - 10; j++) {
                 invalidWorld.append('.');
             }
             if (i < TILES_PER_ROW - 11) {
-                invalidWorld.append(System.lineSeparator());
+                invalidWorld.append('\n');
             }
         }
-        assertThrows(
-                WorldLoadException.class,
-                () -> WorldBuilder.fromString(dimensions, invalidWorld.toString())
-        );
+        WorldBuilder.fromString(dimensions, invalidWorld.toString());
     }
 
-    @Test
-    public void fromStringHasCorrectNumberOfLines() {
-        StringBuilder validWorld = new StringBuilder();
-        for (int i = 0; i < TILES_PER_ROW; i++) {
-            for (int j = 0; j < TILES_PER_ROW; j++) {
-                validWorld.append('.');
-            }
-            if (i < TILES_PER_ROW - 1) {
-                validWorld.append(System.lineSeparator());
-            }
+//    @Test
+//    public void fromStringHasCorrectNumberOfLines() throws WorldLoadException {
+//        StringBuilder validWorld = new StringBuilder();
+//        for (int i = 0; i < TILES_PER_ROW; i++) {
+//            for (int j = 0; j < TILES_PER_ROW; j++) {
+//                validWorld.append('d');
+//            }
+//            if (i < TILES_PER_ROW - 1) {
+//                validWorld.append('\n');
+//            }
+//        }
+//        List<Tile> tiles = WorldBuilder.fromString(dimensions, validWorld.toString());
+//
+//        assertNotNull(tiles);
+//        assertEquals(TILES_PER_ROW * TILES_PER_ROW, tiles.size());
+//        assertFalse(tiles.isEmpty());
+//    }
 
-        }
-    }
-
-    @Test
-    public void fromStringHasTooFewLines() {
+    @Test (expected = WorldLoadException.class)
+    public void fromStringHasTooFewLines() throws WorldLoadException {
         StringBuilder invalidWorld = new StringBuilder();
         for (int i = 0; i < TILES_PER_ROW - 1; i++) {
             for (int j = 0; j < TILES_PER_ROW; j++) {
-                invalidWorld.append('.');
+                invalidWorld.append('w');
             }
             if (i < TILES_PER_ROW - 2) {
-                invalidWorld.append(System.lineSeparator());
+                invalidWorld.append('\n');
             }
         }
-
-        assertThrows(
-                WorldLoadException.class,
-                () -> WorldBuilder.fromString(dimensions, invalidWorld.toString())
-        );
+        WorldBuilder.fromString(dimensions, invalidWorld.toString());
     }
 
-    @Test
-    public void fromStringHasTooManyLines() {
+    @Test (expected =  WorldLoadException.class)
+    public void fromStringHasTooManyLines() throws WorldLoadException {
         StringBuilder invalidWorld = new StringBuilder();
         for (int i = 0; i < TILES_PER_ROW + 1; i++) {
             for (int j = 0; j < TILES_PER_ROW; j++) {
-                invalidWorld.append('.');
+                invalidWorld.append('w');
             }
             if (i < TILES_PER_ROW) {
                 invalidWorld.append(System.lineSeparator());
             }
         }
-
-        assertThrows(
-                WorldLoadException.class,
-                () -> WorldBuilder.fromString(dimensions, invalidWorld.toString())
-        );
+        WorldBuilder.fromString(dimensions, invalidWorld.toString());
     }
 
     @Test
@@ -88,7 +81,7 @@ public class WorldBuilderTest {
         StringBuilder validWorld = new StringBuilder();
         for (int i = 0; i < TILES_PER_ROW; i++) {
             for (int j = 0; j < TILES_PER_ROW; j++) {
-                validWorld.append('.');
+                validWorld.append('w');
             }
             if (i < TILES_PER_ROW - 1) {
                 validWorld.append(System.lineSeparator());
@@ -96,8 +89,8 @@ public class WorldBuilderTest {
         }
     }
 
-    @Test
-    public void testOneLineTooShort() {
+    @Test (expected = WorldLoadException.class)
+    public void testOneLineTooShort() throws WorldLoadException {
         StringBuilder world = new StringBuilder();
         int newTilesPerRow = TILES_PER_ROW;
         for (int i = 0; i < newTilesPerRow; i++) {
@@ -107,18 +100,17 @@ public class WorldBuilderTest {
                 newTilesPerRow = TILES_PER_ROW;
             }
             for (int j = 0; j < newTilesPerRow; j++) {
-                world.append('.');
+                world.append('w');
             }
             if (i < TILES_PER_ROW - 1) {
-                world.append(System.lineSeparator());
+                world.append('\n');
             }
         }
-        assertThrows(WorldLoadException.class,
-                () -> WorldBuilder.fromString(dimensions, world.toString()));
+        WorldBuilder.fromString(dimensions, world.toString());
     }
 
-    @Test
-    public void testOneLineTooLong() {
+    @Test (expected = WorldLoadException.class)
+    public void testOneLineTooLong() throws WorldLoadException {
         StringBuilder world = new StringBuilder();
         int newTilesPerRow = TILES_PER_ROW;
         for (int i = 0; i < newTilesPerRow; i++) {
@@ -131,30 +123,28 @@ public class WorldBuilderTest {
                 world.append('.');
             }
             if (i < TILES_PER_ROW - 1) {
-                world.append(System.lineSeparator());
+                world.append('\n');
             }
         }
-        assertThrows(WorldLoadException.class,
-                () -> WorldBuilder.fromString(dimensions, world.toString()));
+        WorldBuilder.fromString(dimensions, world.toString());
     }
 
-    @Test
-    public void InvalidSymbol_ThrowsException() {
+    @Test (expected = WorldLoadException.class)
+    public void InvalidSymbol() throws WorldLoadException {
         StringBuilder invalidWorld = new StringBuilder();
         for (int i = 0; i < TILES_PER_ROW; i++) {
             for (int j = 0; j < TILES_PER_ROW; j++) {
                 if (i == 7 && j == 15) {
                     invalidWorld.append('?'); // Invalid symbol
                 } else {
-                    invalidWorld.append('.');
+                    invalidWorld.append('w');
                 }
             }
             if (i < TILES_PER_ROW - 1) {
-                invalidWorld.append(System.lineSeparator());
+                invalidWorld.append('\n');
             }
         }
-       assertThrows(WorldLoadException.class,
-                () -> WorldBuilder.fromString(dimensions, invalidWorld.toString()));
+        WorldBuilder.fromString(dimensions, invalidWorld.toString());
     }
 }
 
