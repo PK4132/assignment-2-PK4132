@@ -22,11 +22,8 @@ public class Magpie extends Enemy implements Expirable {
     private static final SpriteGroup art = SpriteGallery.magpie;
     private FixedTimer lifespan = new FixedTimer(10000);
     private int coins = 0;
-
     private RepeatingTimer directionalUpdateTimer = new RepeatingTimer(30);
 
-//    private final int spawnX;
-//    private final int spawnY;
 
     /**
      * This is the constructor for the Magpie
@@ -38,8 +35,6 @@ public class Magpie extends Enemy implements Expirable {
         super(positionX, positionY);
         setInitialSpawnX(positionX);
         setInitialSpawnY(positionY);
-//        this.spawnX = positionX;
-//        this.spawnY = positionY;
         this.setTrackedTarget(trackedTarget);
         this.setSprite(art.getSprite("down"));
         this.setAttacking(true);

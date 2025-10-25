@@ -20,8 +20,6 @@ public class Eagle extends Enemy implements Expirable {
     private static final SpriteGroup art = SpriteGallery.eagle;
     private FixedTimer lifespan = new FixedTimer(5000);
     private int food = 0;
-//    private final int positionX;
-//    private final int positionY;
 
     /**
      * This is the constructor for Eagle.
@@ -33,8 +31,6 @@ public class Eagle extends Enemy implements Expirable {
         super(x, y);
         setInitialSpawnX(x);
         setInitialSpawnY(y);
-//        this.positionX = x;
-//        this.positionY = y;
         this.setAttacking(true);
 
         // derive direction based on where the eagle is and the initial target is

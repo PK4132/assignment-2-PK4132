@@ -54,11 +54,9 @@ public class BeeHive extends Npc {
     @Override
     public void interact(EngineState state, GameState game) {
         super.interact(state, game);
-        //Could make a pixel to tile method
         timer.tick();
 
         Npc npc = this.checkAndSpawnBee(game.getEnemies().getEnemyBirds());
-        //What does this do?
         if (npc != null) {
             game.getNpcs().getNpcList().add(npc);
         }

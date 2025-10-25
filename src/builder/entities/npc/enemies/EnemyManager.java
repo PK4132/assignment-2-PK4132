@@ -129,21 +129,6 @@ public class EnemyManager implements Tickable, Interactable, RenderableGroup {
     }
 
     /**
-     * Get all {@link Magpie}s positions from the enemy manager.
-     *
-     * @return all {@link Magpie}s positions from the enemy manager.
-     */
-    public ArrayList<Magpie> getMagpies() {
-        final ArrayList<Magpie> magpies = new ArrayList<Magpie>();
-        for (Enemy bird : enemyBirds) {
-            if (bird instanceof Magpie temp) {
-                magpies.add(temp);
-            }
-        }
-        return magpies;
-    }
-
-    /**
      * The following function helps the Enemy Manager interact with the game.
      * @param state The state of the engine, including the mouse, keyboard information and
      *     dimension. Useful for processing keyboard presses or mouse movement.

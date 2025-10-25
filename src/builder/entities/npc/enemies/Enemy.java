@@ -75,17 +75,29 @@ public class Enemy extends Npc {
 
     /**
      * Setter method for SpawnX
-     * @param initialSpawnX - the new SpawnX
+     * @param initialSpawnX - the new SpawnX must be positive
+     * <p>
+     *    initialSpawnX >= 0
+     * </p>
      */
     public void setInitialSpawnX(int initialSpawnX) {
+        if (initialSpawnX < 0) {
+            throw new IllegalArgumentException("Cannot have a negative value");
+        }
         this.initialSpawnX = initialSpawnX;
     }
 
     /**
      * Setter method for SpawnY
      * @param initialSpawnY - the new SpawnY
+     * <p>
+     *    initialSpawnY >= 0
+     * </p>
      */
     public void setInitialSpawnY(int initialSpawnY) {
+        if (initialSpawnY < 0) {
+            throw new IllegalArgumentException("Cannot have a negative value");
+        }
         this.initialSpawnY = initialSpawnY;
     }
 
