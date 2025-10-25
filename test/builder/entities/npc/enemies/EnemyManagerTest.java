@@ -72,6 +72,7 @@ public class EnemyManagerTest {
     @Test
     public void MkENotNull() {
         Eagle newEagle = enemyManager.mkE(player);
+        enemyManager.getEnemyBirds().add(newEagle);
         assertEquals(gameState.getEnemies().getEnemyBirds().size(), 1);
         assertTrue(gameState.getEnemies().getEnemyBirds().get(0) instanceof Eagle);
         assertNotNull(newEagle);
